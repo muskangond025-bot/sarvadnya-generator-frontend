@@ -35,10 +35,10 @@ export function CTAClient({ data }: CTAClientProps) {
   return (
     <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center select-none py-6 sm:py-10">
       
-      {/* Soft Ambient Volumetric Amber Illumination */}
+      {/* Soft Ambient Volumetric Light Yellow Illumination */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[650px] h-[300px] sm:h-[400px] bg-[#FF5500]/[0.08] blur-[130px] rounded-full pointer-events-none z-0" 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[650px] h-[300px] sm:h-[400px] bg-[#FEF08A]/35 blur-[130px] rounded-full pointer-events-none z-0" 
       />
 
       {/* 

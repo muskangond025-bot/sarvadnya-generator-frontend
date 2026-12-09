@@ -134,67 +134,56 @@ export function SolutionsClient({
       </div>
 
       {/* 2. BOTTOM CONNECTED STEP NODES (Scroll-synced & Clickable) */}
-      <div className="relative w-full mt-3 sm:mt-2">
-        {/* Row 1: Step Number Circles + Exact Centered Dotted Connecting Line */}
-        <div className="relative grid grid-cols-3 gap-2 sm:gap-6 items-center">
-          {/* Dotted Connecting Line centered through Node 01 -> Node 02 -> Node 03 */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-[16.666%] right-[16.666%] top-1/2 -translate-y-1/2 z-0"
-          >
-            {/* Base Grey Dotted Track */}
-            <div className="w-full border-t-[3px] sm:border-t-2 border-dotted border-[#CFC8BC]" />
+      <div className="relative w-full mt-2 sm:mt-1">
+        {/* Dotted Connecting Line between Node 01 -> Node 02 -> Node 03 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[16.666%] right-[16.666%] top-[18px] sm:top-[20px] -translate-y-1/2 z-0"
+        >
+          {/* Base Grey Dotted Track */}
+          <div className="w-full border-t-2 border-dotted border-[#CFC8BC]" />
 
-            {/* Active Orange Progress Overlay */}
-            <motion.div
-              animate={{ width: `${progressPercent}%` }}
-              transition={isMobile ? { duration: 0.16, ease: "easeOut" } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute top-0 left-0 border-t-[3px] sm:border-t-2 border-dotted border-[#FF5500]"
-            />
-          </div>
+          {/* Active Orange Progress Overlay */}
+          <motion.div
+            animate={{ width: `${progressPercent}%` }}
+            transition={isMobile ? { duration: 0.16, ease: "easeOut" } : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute top-0 left-0 border-t-2 border-dotted border-[#FF5500]"
+          />
+        </div>
 
+        {/* Step Nodes */}
+        <div className="grid grid-cols-3 gap-2 sm:gap-6 relative z-10">
           {steps.map((item, idx) => {
             const isActive = activeStep === idx;
             const isPassed = idx < activeStep;
 
             return (
-              <div key={`circle-${item.step}`} className="flex justify-center relative z-10">
-                <button
-                  type="button"
-                  onClick={() => onStepClick(idx)}
+              <button
+                key={item.step}
+                type="button"
+                onClick={() => onStepClick(idx)}
+                className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
+                aria-label={`Step ${item.step}: ${item.title}`}
+                aria-current={isActive ? "step" : undefined}
+              >
+                {/* Step Dot Circle (Brand Sans Font) */}
+                <div
                   className={cn(
-                    "size-9 sm:size-10 rounded-full flex items-center justify-center font-sans text-xs sm:text-sm font-extrabold transition-all duration-300 cursor-pointer focus:outline-none",
+                    "size-9 sm:size-10 rounded-full flex items-center justify-center font-sans text-xs sm:text-sm font-extrabold transition-all duration-300",
                     isActive
                       ? "bg-[#FF5500] text-white border-2 border-[#FF5500] shadow-[0_0_0_5px_rgba(255,85,0,0.16)] scale-110"
                       : isPassed
                       ? "bg-[#1F1F1E] text-white border-2 border-[#1F1F1E]"
-                      : "bg-[#FAF8F5] text-[#625D55] border-2 border-[#CFC8BC] hover:border-[#1F1F1E] hover:text-[#1F1F1E]"
+                      : "bg-[#FAF8F5] text-[#625D55] border-2 border-[#CFC8BC] group-hover:border-[#1F1F1E] group-hover:text-[#1F1F1E]"
                   )}
-                  aria-label={`Step ${item.step}: ${item.title}`}
-                  aria-current={isActive ? "step" : undefined}
                 >
                   {item.step}
-                </button>
-              </div>
-            );
-          })}
-        </div>
+                </div>
 
-        {/* Row 2: Concise Step Labels */}
-        <div className="grid grid-cols-3 gap-2 sm:gap-6 mt-2.5">
-          {steps.map((item, idx) => {
-            const isActive = activeStep === idx;
-
-            return (
-              <button
-                key={`label-${item.step}`}
-                type="button"
-                onClick={() => onStepClick(idx)}
-                className="group flex justify-center text-center cursor-pointer focus:outline-none"
-              >
+                {/* Concise Step Label */}
                 <span
                   className={cn(
-                    "font-sans text-xs sm:text-sm font-bold leading-snug transition-colors line-clamp-2 px-1 max-w-[200px]",
+                    "mt-2.5 font-sans text-xs sm:text-sm font-bold leading-snug transition-colors line-clamp-2 px-1 max-w-[200px]",
                     isActive
                       ? "text-[#1F1F1E]"
                       : "text-[#7A756D] group-hover:text-[#1F1F1E]"

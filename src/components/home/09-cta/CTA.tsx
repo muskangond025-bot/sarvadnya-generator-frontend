@@ -30,16 +30,16 @@ export function CTA() {
       <SplashCursorBackground
         contained={true}
         rainbow={false}
-        colors={["#FF5500", "#FF6A00", "#FF7F00", "#FF9933", "#FF4000"]}
+        colors={["#FEF08A", "#FDE68A", "#FDE047", "#FEF9C3", "#FEF3C7"]}
         colorSpeed={0.8}
-        intensity={1.2}
+        intensity={0.85}
         size={1.1}
         force={1.1}
         swirl={3.5}
         trail={1.4}
         momentum={1}
-        shading={0.8}
-        glow={0.2}
+        shading={0.6}
+        glow={0.25}
         quality="high"
         clickSplash={true}
         intro={false}
