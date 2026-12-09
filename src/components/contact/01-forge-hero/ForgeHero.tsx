@@ -25,16 +25,21 @@ export function ForgeHero() {
   const accentWords = new Set(["conversation", "बातचीत", "संवादातून"]);
 
   return (
-    <section className="relative min-h-[70vh] lg:h-[85vh] lg:min-h-[640px] max-h-[820px] flex flex-col justify-center bg-[#0D0E10] text-white overflow-hidden select-none pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-10 lg:px-20 border-b border-white/10">
-      {/* High-Resolution Engineering Background Image - Crisp, Sharp & Clearly Visible */}
+    <section className="relative h-[70vh] min-h-[420px] max-h-[700px] flex flex-col justify-center bg-[#0D0E10] text-white overflow-hidden select-none pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-10 lg:px-20 border-b border-white/10">
+      {/* High-Resolution Widescreen Engineering Background Image */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
         <Image
-          src="/images/services/generator_engine_bg.jpg"
-          alt="Sarvadnya Industrial Power Generator Engine"
+          src="/images/generators/fleet_hero_dispatch.jpg"
+          alt="Sarvadnya Industrial Power Generator Fleet Deployment"
           fill
           priority
+          unoptimized
           sizes="100vw"
-          className="object-cover object-center filter contrast-[1.05] saturate-[1.05]"
+          className="w-full h-full object-cover object-center filter contrast-[1.05] saturate-[1.05]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-black/20"
         />
       </div>
 
