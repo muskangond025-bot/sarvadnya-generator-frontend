@@ -34,6 +34,7 @@ interface ServicesWeOfferClientProps {
   activeIndex: number;
   scrollYProgress?: MotionValue<number>;
   onVerticalClick: (index: number) => void;
+  isMobile?: boolean;
 }
 
 /**
@@ -51,6 +52,7 @@ export function ServicesWeOfferClient({
   activeIndex,
   scrollYProgress,
   onVerticalClick,
+  isMobile = false,
 }: ServicesWeOfferClientProps) {
   const { t } = useLanguage();
   const activeVertical = verticals[activeIndex] || verticals[0];
@@ -75,7 +77,7 @@ export function ServicesWeOfferClient({
         Spacious, bold typography matching the reference
         ========================================================================
       */}
-      <div className="lg:hidden w-full relative mb-4 sm:mb-5">
+      <div className="lg:hidden w-full relative mb-2.5 sm:mb-4">
         {/* Vertical progress track on mobile */}
         <div className="absolute left-0 top-1 bottom-1 w-[3px] bg-[#E8E2D9] rounded-full overflow-hidden">
           <motion.div
@@ -89,7 +91,7 @@ export function ServicesWeOfferClient({
         </div>
 
         {/* The 3 Titles on Mobile */}
-        <div className="pl-4 sm:pl-5 flex flex-col gap-2.5 sm:gap-3">
+        <div className="pl-3.5 sm:pl-5 flex flex-col gap-1.5 sm:gap-2.5">
           {verticals.map((vertical, index) => {
             const isActive = activeIndex === index;
             return (
@@ -97,16 +99,16 @@ export function ServicesWeOfferClient({
                 key={`mob-title-${vertical.id}`}
                 onClick={() => onVerticalClick(index)}
                 className={cn(
-                  "text-left transition-all duration-300 cursor-pointer select-none",
+                  "text-left transition-all duration-150 cursor-pointer select-none",
                   isActive ? "opacity-100" : "opacity-35 hover:opacity-60"
                 )}
               >
                 <h3
                   className={cn(
-                    "font-sans tracking-tight transition-all duration-300",
+                    "font-sans tracking-tight leading-snug transition-all duration-150",
                     isActive
-                      ? "text-lg sm:text-xl font-black text-[#111315]"
-                      : "text-base sm:text-lg font-bold text-[#8C847A]"
+                      ? "text-base sm:text-xl font-black text-[#111315]"
+                      : "text-sm sm:text-lg font-bold text-[#8C847A]"
                   )}
                 >
                   {vertical.title}
@@ -174,20 +176,24 @@ export function ServicesWeOfferClient({
           (Generator Image on Top + Specifications Table Below)
         */}
         <div className="lg:col-span-7 relative w-full flex flex-col justify-center">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode={isMobile ? "sync" : "wait"}>
             <motion.div
               key={activeVertical.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={isMobile ? { opacity: 0, y: 10 } : { opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              exit={isMobile ? undefined : { opacity: 0, y: -20 }}
+              transition={
+                isMobile
+                  ? { duration: 0.14, ease: "easeOut" }
+                  : { duration: 0.35, ease: [0.16, 1, 0.3, 1] }
+              }
               className="w-full rounded-2xl sm:rounded-3xl bg-white border border-[#E8E2D9] shadow-sm overflow-hidden flex flex-col"
             >
               {/* 
                 1. UPPER SECTION: CLEAN GENERATOR IMAGE SHOWCASE
                 (Generous height, prominent generator visual & soft ground contact shadow)
               */}
-              <div className="relative w-full h-[170px] sm:h-[205px] lg:h-[clamp(160px,28vh,295px)] xl:h-[clamp(170px,29vh,315px)] bg-gradient-to-b from-[#FAF8F5]/80 via-white to-white flex items-center justify-center p-3 sm:p-5 [@media(min-height:800px)]:sm:p-6 overflow-hidden">
+              <div className="relative w-full h-[145px] sm:h-[200px] lg:h-[clamp(160px,28vh,295px)] xl:h-[clamp(170px,29vh,315px)] bg-gradient-to-b from-[#FAF8F5]/80 via-white to-white flex items-center justify-center p-2.5 sm:p-5 [@media(min-height:800px)]:sm:p-6 overflow-hidden">
                 {/* Subtle warm ambient volumetric warmth */}
                 <div className="absolute w-[240px] sm:w-[360px] lg:w-[440px] h-[140px] sm:h-[160px] lg:h-[200px] bg-[#FF5500]/[0.05] blur-[50px] rounded-full pointer-events-none" />
 
@@ -195,7 +201,7 @@ export function ServicesWeOfferClient({
                 <motion.div
                   animate={{ y: [-3, 3, -3] }}
                   transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-                  className="relative z-10 w-[78%] sm:w-[75%] lg:w-[76%] h-[135px] sm:h-[168px] lg:h-[clamp(125px,21vh,220px)] xl:h-[clamp(135px,22vh,240px)] flex items-center justify-center filter drop-shadow-[0_16px_22px_rgba(31,31,30,0.15)]"
+                  className="relative z-10 w-[78%] sm:w-[75%] lg:w-[76%] h-[115px] sm:h-[165px] lg:h-[clamp(125px,21vh,220px)] xl:h-[clamp(135px,22vh,240px)] flex items-center justify-center filter drop-shadow-[0_16px_22px_rgba(31,31,30,0.15)]"
                 >
                   <Image
                     src={activeVertical.unitImage}
@@ -226,21 +232,21 @@ export function ServicesWeOfferClient({
                 {activeVertical.specs.map((spec, specIdx) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 lg:py-[clamp(0.5rem,1.45vh,1.125rem)] hover:bg-[#FAF8F5]/70 transition-colors"
+                    className="flex items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-6 lg:px-8 py-2 sm:py-3 lg:py-[clamp(0.5rem,1.45vh,1.125rem)] hover:bg-[#FAF8F5]/70 transition-colors"
                   >
                     {/* Parameter Label with Brand Font Index & Indicator Beacon */}
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                      <span className="font-mono text-xs lg:text-[13px] font-bold text-[#FF5500]">
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                      <span className="font-mono text-[11px] sm:text-xs lg:text-[13px] font-bold text-[#FF5500]">
                         0{specIdx + 1}
                       </span>
                       <span className="size-1 sm:size-1.5 rounded-full bg-[#FF5500]" />
-                      <span className="font-sans text-xs sm:text-sm lg:text-[14px] xl:text-[15px] font-bold text-[#1F1F1E]">
+                      <span className="font-sans text-[11px] sm:text-sm lg:text-[14px] xl:text-[15px] font-bold text-[#1F1F1E]">
                         {spec.label}
                       </span>
                     </div>
 
                     {/* Verified Precision Rating */}
-                    <span className="font-sans text-xs sm:text-sm lg:text-[14px] xl:text-[15px] font-semibold text-[#403C36] text-right">
+                    <span className="font-sans text-[11px] sm:text-sm lg:text-[14px] xl:text-[15px] font-semibold text-[#403C36] text-right">
                       {spec.value}
                     </span>
                   </div>

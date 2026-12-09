@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SectionHeading } from "@/components/common";
 import { ServicesWeOfferClient, type ServiceVertical } from "./ServicesWeOfferClient";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -134,6 +134,15 @@ export function ServicesWeOffer() {
 
   const isProgrammaticScroll = useRef(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Pin & track scroll through the mobile-calibrated track container
   const { scrollYProgress } = useScroll({
@@ -143,9 +152,21 @@ export function ServicesWeOffer() {
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (isProgrammaticScroll.current) return;
-    // Calibrated vertical switching with expanded middle dwell window:
+    if (isMobile) {
+      // Snappy mobile thresholds over compact 185vh runway (~28vh per card)
+      if (latest < 0.3) {
+        setActiveIndex(0);
+      } else if (latest < 0.66) {
+        setActiveIndex(1);
+      } else {
+        setActiveIndex(2);
+      }
+      return;
+    }
+
+    // Desktop calibrated vertical switching with expanded middle dwell window:
     // [0.00, 0.28) -> Vertical 01
-    // [0.28, 0.72) -> Vertical 02 (generous 44% dwell time so option 2 is not skipped on phones)
+    // [0.28, 0.72) -> Vertical 02
     // [0.72, 1.00] -> Vertical 03
     if (latest < 0.28) {
       setActiveIndex(0);
@@ -165,23 +186,23 @@ export function ServicesWeOffer() {
     const rect = trackRef.current.getBoundingClientRect();
     const scrollTop = window.scrollY + rect.top;
     const scrollableDistance = trackRef.current.offsetHeight - window.innerHeight;
-    const stepFractions = [0.12, 0.5, 0.86];
+    const stepFractions = isMobile ? [0.12, 0.48, 0.85] : [0.12, 0.5, 0.86];
     const targetScroll = scrollTop + scrollableDistance * (stepFractions[index] ?? 0.5);
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
 
     scrollTimeoutRef.current = setTimeout(() => {
       isProgrammaticScroll.current = false;
-    }, 850);
+    }, isMobile ? 450 : 850);
   };
 
   return (
     <section
       id="applications"
       ref={trackRef}
-      className="relative w-full h-[360vh] sm:h-[300vh] lg:h-[260vh] bg-[#FAF8F5] border-b border-[#E8E2D9]"
+      className="relative w-full h-[165vh] sm:h-[185vh] lg:h-[260vh] bg-[#FAF8F5] border-b border-[#E8E2D9]"
     >
-      <div className="sticky top-0 min-h-screen lg:h-dvh w-full flex flex-col justify-center pt-16 pb-5 sm:pt-18 sm:pb-6 lg:pt-16 lg:pb-6 [@media(min-height:800px)]:lg:pt-10 [@media(min-height:800px)]:lg:pb-8 px-4 sm:px-6 lg:px-10 xl:px-14 overflow-x-clip z-10">
-        <div className="max-w-7xl mx-auto w-full flex flex-col gap-3 sm:gap-5 lg:gap-4 [@media(min-height:800px)]:lg:gap-8 my-auto">
+      <div className="sticky top-0 min-h-dvh lg:h-dvh w-full flex flex-col justify-center pt-14 pb-4 sm:pt-16 sm:pb-6 lg:pt-16 lg:pb-6 [@media(min-height:800px)]:lg:pt-10 [@media(min-height:800px)]:lg:pb-8 px-4 sm:px-6 lg:px-10 xl:px-14 overflow-x-clip z-10">
+        <div className="max-w-7xl mx-auto w-full flex flex-col gap-2.5 sm:gap-5 lg:gap-4 [@media(min-height:800px)]:lg:gap-8 my-auto">
           <SectionHeading
             title={
               <span className="block">
@@ -200,6 +221,7 @@ export function ServicesWeOffer() {
             activeIndex={activeIndex}
             scrollYProgress={scrollYProgress}
             onVerticalClick={handleVerticalClick}
+            isMobile={isMobile}
           />
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { SolutionsClient } from "./SolutionsClient";
 import { useScroll, useMotionValueEvent } from "framer-motion";
@@ -51,6 +51,15 @@ export function Solutions() {
 
   const isProgrammaticScroll = useRef(false);
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Pin & track scroll through the mobile-calibrated track container
   const { scrollYProgress } = useScroll({
@@ -60,10 +69,21 @@ export function Solutions() {
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (isProgrammaticScroll.current) return;
-    // Calibrated step switching with wide middle window:
+    if (isMobile) {
+      if (latest < 0.3) {
+        setActiveStep(0);
+      } else if (latest < 0.66) {
+        setActiveStep(1);
+      } else {
+        setActiveStep(2);
+      }
+      return;
+    }
+
+    // Desktop calibrated step switching with wide middle window:
     // [0.00, 0.28) -> Step 01
-    // [0.28, 0.72) -> Step 02 (generous 44% dwell time to prevent skipping on mobile)
-    // [0.72, 1.00] -> Step 03 (Remains pinned until Step 3 is finished)
+    // [0.28, 0.72) -> Step 02
+    // [0.72, 1.00] -> Step 03
     if (latest < 0.28) {
       setActiveStep(0);
     } else if (latest < 0.72) {
@@ -82,28 +102,28 @@ export function Solutions() {
     const rect = trackRef.current.getBoundingClientRect();
     const scrollTop = window.scrollY + rect.top;
     const scrollableDistance = trackRef.current.offsetHeight - window.innerHeight;
-    const stepFractions = [0.12, 0.5, 0.86];
+    const stepFractions = isMobile ? [0.12, 0.48, 0.85] : [0.12, 0.5, 0.86];
     const targetScroll = scrollTop + scrollableDistance * (stepFractions[index] ?? 0.5);
     window.scrollTo({ top: targetScroll, behavior: "smooth" });
 
     scrollTimeoutRef.current = setTimeout(() => {
       isProgrammaticScroll.current = false;
-    }, 850);
+    }, isMobile ? 450 : 850);
   };
 
   return (
     <section
       ref={trackRef}
-      className="relative w-full h-[360vh] sm:h-[300vh] lg:h-[260vh] bg-[#FAF8F5] border-b border-[#E8E2D9]"
+      className="relative w-full h-[165vh] sm:h-[185vh] lg:h-[260vh] bg-[#FAF8F5] border-b border-[#E8E2D9]"
     >
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 sm:gap-8 lg:gap-10">
+      <div className="sticky top-0 min-h-dvh lg:h-screen w-full flex flex-col justify-center pt-14 pb-4 sm:pt-16 sm:pb-6 lg:pt-0 lg:pb-0 px-4 sm:px-6 lg:px-8 overflow-x-clip lg:overflow-hidden">
+        <div className="max-w-7xl mx-auto w-full flex flex-col gap-3 sm:gap-6 lg:gap-10">
           {/* Left-Aligned, Single-Line Desktop Header (No Eyebrow) */}
           <div className="max-w-4xl text-left">
-            <h2 className="font-sans font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1F1F1E] tracking-tight leading-[1.18] lg:whitespace-nowrap">
+            <h2 className="font-sans font-extrabold text-xl sm:text-3xl md:text-4xl text-[#1F1F1E] tracking-tight leading-[1.18] lg:whitespace-nowrap">
               {t("solutions.title")}
             </h2>
-            <p className="text-sm sm:text-base text-[#625D55] mt-1.5 sm:mt-2 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#625D55] mt-1 sm:mt-2 leading-snug sm:leading-relaxed">
               {t("solutions.desc")}
             </p>
           </div>
@@ -113,6 +133,7 @@ export function Solutions() {
             steps={steps}
             activeStep={activeStep}
             onStepClick={handleStepClick}
+            isMobile={isMobile}
           />
         </div>
       </div>

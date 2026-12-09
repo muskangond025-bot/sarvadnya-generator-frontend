@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 interface StepVisualProps {
   stepIndex: number;
   stepNumber: string;
+  isMobile?: boolean;
 }
 
 const STEP_EQUIPMENT_DATA = [
@@ -28,15 +29,15 @@ const STEP_EQUIPMENT_DATA = [
  * Open Architectural Floating Equipment Stage
  * Zero card boxes or borders — isolated photorealistic unit floating over warm ambient aura.
  */
-export function StepEquipmentVisual({ stepIndex, stepNumber }: StepVisualProps) {
+export function StepEquipmentVisual({ stepIndex, stepNumber, isMobile = false }: StepVisualProps) {
   const data = STEP_EQUIPMENT_DATA[stepIndex] || STEP_EQUIPMENT_DATA[0];
 
   return (
-    <div className="relative w-full h-[210px] sm:h-[260px] lg:h-[300px] flex items-center justify-center overflow-visible select-none">
+    <div className="relative w-full h-[145px] sm:h-[220px] lg:h-[300px] flex items-center justify-center overflow-visible select-none">
       {/* Soft Warm Studio Aura */}
       <div
         aria-hidden="true"
-        className="absolute w-[220px] sm:w-[320px] h-[160px] sm:h-[220px] bg-[#FF5500]/[0.09] blur-[60px] sm:blur-[85px] rounded-full pointer-events-none"
+        className="absolute w-[180px] sm:w-[280px] lg:w-[320px] h-[120px] sm:h-[180px] lg:h-[220px] bg-[#FF5500]/[0.09] blur-[50px] sm:blur-[85px] rounded-full pointer-events-none"
       />
 
       {/* Subtle Large Watermark Step Numeral (Brand Sans Font) */}
@@ -44,33 +45,44 @@ export function StepEquipmentVisual({ stepIndex, stepNumber }: StepVisualProps) 
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
       >
-        <AnimatePresence mode="wait">
+        {isMobile ? (
           <motion.span
             key={`num-${stepNumber}`}
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 0.14, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.06 }}
-            transition={{ duration: 0.35 }}
-            className="font-sans font-black text-[100px] sm:text-[130px] lg:text-[160px] text-[#1F1F1E] tracking-tighter leading-none"
+            transition={{ duration: 0.14 }}
+            className="font-sans font-black text-[76px] sm:text-[120px] lg:text-[160px] text-[#1F1F1E] tracking-tighter leading-none"
           >
             {stepNumber}
           </motion.span>
-        </AnimatePresence>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={`num-${stepNumber}`}
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 0.14, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.04 }}
+              transition={{ duration: 0.35 }}
+              className="font-sans font-black text-[76px] sm:text-[120px] lg:text-[160px] text-[#1F1F1E] tracking-tighter leading-none"
+            >
+              {stepNumber}
+            </motion.span>
+          </AnimatePresence>
+        )}
       </div>
 
       {/* Levitating Transparent Equipment Unit */}
       <motion.div
         animate={{ y: [-5, 5, -5] }}
         transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-        className="relative z-10 w-[84%] sm:w-[78%] h-[180px] sm:h-[230px] lg:h-[260px] flex items-center justify-center"
+        className="relative z-10 w-[78%] sm:w-[78%] h-[125px] sm:h-[190px] lg:h-[260px] flex items-center justify-center"
       >
-        <AnimatePresence mode="wait">
+        {isMobile ? (
           <motion.div
             key={data.imageSrc}
-            initial={{ opacity: 0, scale: 0.92, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 1.04, y: -12 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
             className="relative w-full h-full filter drop-shadow-[0_24px_30px_rgba(31,31,30,0.2)]"
           >
             <Image
@@ -79,10 +91,30 @@ export function StepEquipmentVisual({ stepIndex, stepNumber }: StepVisualProps) 
               fill
               sizes="(max-width: 1024px) 80vw, 40vw"
               className="object-contain"
-              priority={stepIndex === 0}
+              priority
             />
           </motion.div>
-        </AnimatePresence>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={data.imageSrc}
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 1.04, y: -12 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full h-full filter drop-shadow-[0_24px_30px_rgba(31,31,30,0.2)]"
+            >
+              <Image
+                src={data.imageSrc}
+                alt={data.alt}
+                fill
+                sizes="(max-width: 1024px) 80vw, 40vw"
+                className="object-contain"
+                priority={stepIndex === 0}
+              />
+            </motion.div>
+          </AnimatePresence>
+        )}
       </motion.div>
 
       {/* Natural Ground Contact Shadow */}
