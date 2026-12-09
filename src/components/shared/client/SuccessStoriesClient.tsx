@@ -214,16 +214,16 @@ export function SuccessStoriesClient() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.5, delay: 0.12, ease: CINEMATIC_EASE }}
-                className="flex-1 flex flex-col justify-between overflow-hidden min-w-[340px]"
+                className="flex-1 flex flex-col justify-between min-w-0"
               >
                 <div>
                   {/* High-Impact Metric Headline */}
-                  <h3 className="text-2xl xl:text-3xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight leading-tight mb-3 xl:mb-4">
+                  <h3 className="text-xl xl:text-[28px] font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight leading-[1.35] pt-1 pb-0.5 mb-2.5 xl:mb-3.5">
                     {t(activeStory.metricKey)}
                   </h3>
 
                   {/* Editorial Serif Quote */}
-                  <p className="text-sm xl:text-base text-[#242220] font-serif italic leading-relaxed line-clamp-4">
+                  <p className="text-sm xl:text-base text-[#242220] font-serif italic leading-relaxed line-clamp-4 py-0.5">
                     &ldquo;{t(activeStory.quoteKey)}&rdquo;
                   </p>
                 </div>
@@ -328,7 +328,7 @@ export function SuccessStoriesClient() {
             className="w-full rounded-3xl bg-white border border-[#E8E2D9] shadow-lg shadow-[#111315]/5 p-5 sm:p-7 flex flex-col gap-5 overflow-hidden"
           >
             {/* Top Metric */}
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight leading-snug">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight leading-[1.35] pt-1 pb-0.5">
               {t(activeStory.metricKey)}
             </h3>
 

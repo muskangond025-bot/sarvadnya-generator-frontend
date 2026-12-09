@@ -191,6 +191,7 @@ export function ProcessWorkflow() {
 
   return (
     <section
+      id="process-workflow"
       ref={containerRef}
       className="relative w-full bg-[#FAF8F5] pt-16 sm:pt-24 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-12 border-t border-b border-[#E8E2D9]"
     >

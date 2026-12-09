@@ -49,7 +49,7 @@ export function ServicesHeroClient() {
   const scrollToWorkflow = () => {
     const el = document.getElementById("process-workflow") || document.getElementById("applications");
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
