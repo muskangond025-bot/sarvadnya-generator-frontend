@@ -74,6 +74,12 @@ export function BlogHero() {
         </motion.div>
       </motion.div>
 
+      {/* Contrast Overlay for Crystal-Clear Readability in Center */}
+      <div 
+        aria-hidden="true" 
+        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/55 pointer-events-none z-[1]" 
+      />
+
       {/* 2. OVERLAID EDITORIAL TYPOGRAPHY & INTERACTION - VERTICALLY CENTERED */}
       <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-[60px] my-auto">
         <div className="max-w-4xl lg:max-w-[85%] mx-auto sm:mx-0 flex flex-col items-center sm:items-start text-center sm:text-left space-y-3 sm:space-y-4">

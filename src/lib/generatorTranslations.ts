@@ -143,7 +143,7 @@ export function translateGeneratorDescription(
   }
 
   if (lang === "hi") {
-    return `${translatedName} - निर्बाध बिजली बैकअप के लिए उच्च क्षमता का साइलेंट जनरेटर। औद्योगिक परियोजनाओं, अस्पतालों और भव्य आयोजनों के लिए पूर्णतः भरोसेमंद।`;
+    return `${translatedName} - बिना रुकावट बिजली बैकअप के लिए दमदार साइलेंट जनरेटर। फैक्ट्रियों, अस्पतालों और बड़े आयोजनों के लिए पूरी तरह भरोसेमंद।`;
   }
 
   return desc;
@@ -192,38 +192,38 @@ export function translateGeneratorFeature(feature: string | undefined | null, la
   };
 
   const mapHi: Record<string, string> = {
-    "General use": "सामान्य उपयोग के लिए",
+    "General use": "सामान्य काम के लिए",
     "CPCB-II Silent Canopy": "CPCB-II सुपर साइलेंट कैनोपी",
-    "Zero Noise Disruption": "बिना किसी शोर के संचालन",
-    "Auto Start (AMF)": "ऑटो स्टार्ट (AMF कम्पैटिबल)",
-    "Remote Monitoring": "रिमोट मॉनिटरिंग सक्षम",
-    "Low Fuel Consumption": "कम ईंधन खपत",
-    "High Reliability": "अत्यधिक भरोसेमंद",
-    "3 Phase Power": "थ्री फेज निर्बाध बिजली",
+    "Zero Noise Disruption": "बिना किसी शोर के काम",
+    "Auto Start (AMF)": "ऑटो स्टार्ट (AMF सपोर्ट)",
+    "Remote Monitoring": "रिमोट मॉनिटरिंग सुविधा",
+    "Low Fuel Consumption": "कम डीज़ल खपत",
+    "High Reliability": "बहुत भरोसेमंद",
+    "3 Phase Power": "थ्री फेज लगातार बिजली",
     "Safe for laptops and mobiles": "लैपटॉप और मोबाइल के लिए सुरक्षित",
     "Starts automatically during power cuts": "बिजली कटने पर तुरंत ऑटो स्टार्ट",
     "16 hours runtime on full tank": "फुल टैंक पर 16 घंटे का बैकअप",
-    "Only 65dB noise level": "सिर्फ 65dB शांत संचालन",
-    "Suitable for AC, refrigerator, TV, lights": "AC, फ्रिज, टीवी और लाइट्स के लिए उपयुक्त",
+    "Only 65dB noise level": "सिर्फ 65dB कम आवाज़",
+    "Suitable for AC, refrigerator, TV, lights": "AC, फ्रिज, टीवी और लाइट्स के लिए सही",
     "Compact and portable design": "कॉम्पैक्ट व पोर्टेबल डिज़ाइन",
-    "Quieter than normal conversation": "सामान्य बातचीत से भी अधिक शांत",
-    "Fuel-efficient eco mode": "ईंधन बचत वाला इको मोड",
-    "Ideal for residential areas": "आवासीय क्षेत्रों के लिए सर्वोत्कृष्ट",
-    "Suitable for 3-phase loads": "3-फेज लोड के लिए पूर्णतः उपयुक्त",
-    "Industrial-grade reliability": "इंडस्ट्रियल ग्रेड उच्च विश्वसनीयता",
-    "Can power lifts, ACs, and heavy equipment": "लिफ्ट, AC और भारी उपकरणों के लिए सक्षम",
-    "24/7 continuous operation capability": "24/7 लगातार चलने की पूर्ण क्षमता",
-    "Suitable for factories and large facilities": "फैक्ट्रियों और बड़े परिसरों के लिए उपयुक्त",
+    "Quieter than normal conversation": "आम बातचीत से भी ज़्यादा शांत",
+    "Fuel-efficient eco mode": "डीज़ल बचाने वाला इको मोड",
+    "Ideal for residential areas": "रिहायशी इलाकों के लिए सबसे बढ़िया",
+    "Suitable for 3-phase loads": "3-फेज लोड के लिए बिल्कुल सही",
+    "Industrial-grade reliability": "इंडस्ट्रियल ग्रेड पक्का भरोसा",
+    "Can power lifts, ACs, and heavy equipment": "लिफ्ट, AC और हेवी मशीनें चलाने में सक्षम",
+    "24/7 continuous operation capability": "24/7 लगातार चलने की पूरी क्षमता",
+    "Suitable for factories and large facilities": "फैक्ट्रियों और बड़े प्लांट्स के लिए सही",
     "Low maintenance Cummins engine": "कम मेंटेनेंस वाला कमिंस इंजन",
     "Can run multiple heavy machines simultaneously": "एक साथ कई मशीनें चलाने में सक्षम",
-    "Hospital & data center grade reliability": "अस्पतालों व डेटा सेंटर्स के लिए प्रमाणित",
-    "Ideal for large weddings and concerts": "भव्य शादियों और कॉन्सर्ट्स के लिए आदर्श",
-    "Can power entire buildings": "पूरी इमारत को पावर देने में सक्षम",
-    "Forklift pockets for easy positioning": "आसान मूवमेंट के लिए फोर्कलिफ्ट पॉकेट्स",
-    "Made in India - easy servicing": "मेड इन इंडिया - आसान व त्वरित सर्विसिंग",
+    "Hospital & data center grade reliability": "अस्पतालों व डेटा सेंटर्स के लिए सर्टिफाइड",
+    "Ideal for large weddings and concerts": "बड़ी शादियों और कॉन्सर्ट्स के लिए सबसे बढ़िया",
+    "Can power entire buildings": "पूरी बिल्डिंग को पावर देने में सक्षम",
+    "Forklift pockets for easy positioning": "आसानी से उठाने के लिए फोर्कलिफ्ट पॉकेट्स",
+    "Made in India - easy servicing": "मेड इन इंडिया - आसान व तुरंत सर्विसिंग",
     "Can run AC, refrigerator, and lights together": "AC, फ्रिज और लाइट्स एक साथ चलाने में सक्षम",
-    "Budget-friendly rental": "किफायती बजट रेंटल विकल्प",
-    "Suitable for small shops and homes": "छोटी दुकानों और घरों के लिए उपयुक्त",
+    "Budget-friendly rental": "किफायती बजट रेंटल",
+    "Suitable for small shops and homes": "छोटी दुकानों और घरों के लिए सही",
   };
 
   const map = lang === "mr" ? mapMr : mapHi;
@@ -250,7 +250,7 @@ export function getTranslatedHighlights(
         ? lang === "mr"
           ? "उच्च गुणवत्तेची कार्यक्षमता आणि अचूक व्होल्टेज नियंत्रण."
           : lang === "hi"
-            ? "उच्च गुणवत्ता का प्रदर्शन और सटीक वोल्टेज नियंत्रण।"
+            ? "बढ़िया परफॉर्मेंस और स्थिर वोल्टेज कंट्रोल।"
             : f.description
         : "",
     }));
@@ -281,19 +281,19 @@ export function getTranslatedHighlights(
     return [
       {
         title: "साउंडप्रूफ साइलेंट कैनोपी",
-        desc: "शांत संचालन के लिए CPCB-II प्रमाणित ध्वनिरोधक शील्डिंग।",
+        desc: "कम आवाज़ में चलने के लिए CPCB-II सर्टिफाइड साउंडप्रूफ बॉडी।",
       },
       {
         title: "इलेक्ट्रिक स्टार्ट सिस्टम",
-        desc: "सुरक्षा इंटरलॉक के साथ त्वरित और भरोसेमंद इग्निशन पैनल।",
+        desc: "सेफ्टी इंटरलॉक के साथ तुरंत और भरोसेमंद स्टार्ट पैनल।",
       },
       {
         title: `${product.alternator_make || "Stamford"} अल्टरनेटर`,
-        desc: "पीक लोड के दौरान भी स्थिर व सुरक्षित वोल्टेज आपूर्ति।",
+        desc: "ज़्यादा लोड पर भी स्थिर और सुरक्षित वोल्टेज सप्लाई।",
       },
       {
-        title: "उन्नत कूलिंग सिस्टम",
-        desc: "लंबे समय तक निरंतर तापमान नियंत्रण के साथ चलने के लिए डिज़ाइन।",
+        title: "बेहतर कूलिंग सिस्टम",
+        desc: "लंबे समय तक बिना गर्म हुए लगातार चलने के लिए डिज़ाइन।",
       },
     ];
   }

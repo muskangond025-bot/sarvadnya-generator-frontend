@@ -141,7 +141,7 @@ export function ServicesWeOfferClient({
             />
           </div>
 
-          <div className="lg:pl-8 flex flex-col gap-8 lg:gap-11 xl:gap-13">
+          <div className="lg:pl-8 flex flex-col gap-6 xl:gap-7 [@media(min-height:800px)]:lg:gap-11 [@media(min-height:800px)]:xl:gap-13">
             {verticals.map((vertical, index) => {
               const isActive = activeIndex === index;
               return (
@@ -157,8 +157,8 @@ export function ServicesWeOfferClient({
                     className={cn(
                       "font-sans font-black tracking-tight leading-[1.15] transition-all duration-300",
                       isActive
-                        ? "text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] text-[#1F1F1E]"
-                        : "text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] text-[#625D55]"
+                        ? "text-3xl sm:text-4xl lg:text-[34px] xl:text-[38px] [@media(min-height:800px)]:lg:text-[44px] [@media(min-height:800px)]:xl:text-[48px] text-[#1F1F1E]"
+                        : "text-2xl sm:text-3xl lg:text-[26px] xl:text-[30px] [@media(min-height:800px)]:lg:text-[34px] [@media(min-height:800px)]:xl:text-[38px] text-[#625D55]"
                     )}
                   >
                     {vertical.title}
@@ -187,7 +187,7 @@ export function ServicesWeOfferClient({
                 1. UPPER SECTION: CLEAN GENERATOR IMAGE SHOWCASE
                 (Generous height, prominent generator visual & soft ground contact shadow)
               */}
-              <div className="relative w-full h-[175px] sm:h-[220px] lg:h-[295px] xl:h-[315px] bg-gradient-to-b from-[#FAF8F5]/80 via-white to-white flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+              <div className="relative w-full h-[170px] sm:h-[205px] lg:h-[clamp(160px,28vh,295px)] xl:h-[clamp(170px,29vh,315px)] bg-gradient-to-b from-[#FAF8F5]/80 via-white to-white flex items-center justify-center p-3 sm:p-5 [@media(min-height:800px)]:sm:p-6 overflow-hidden">
                 {/* Subtle warm ambient volumetric warmth */}
                 <div className="absolute w-[240px] sm:w-[360px] lg:w-[440px] h-[140px] sm:h-[160px] lg:h-[200px] bg-[#FF5500]/[0.05] blur-[50px] rounded-full pointer-events-none" />
 
@@ -195,7 +195,7 @@ export function ServicesWeOfferClient({
                 <motion.div
                   animate={{ y: [-3, 3, -3] }}
                   transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-                  className="relative z-10 w-[78%] sm:w-[75%] lg:w-[76%] h-[140px] sm:h-[180px] lg:h-[220px] xl:h-[240px] flex items-center justify-center filter drop-shadow-[0_16px_22px_rgba(31,31,30,0.15)]"
+                  className="relative z-10 w-[78%] sm:w-[75%] lg:w-[76%] h-[135px] sm:h-[168px] lg:h-[clamp(125px,21vh,220px)] xl:h-[clamp(135px,22vh,240px)] flex items-center justify-center filter drop-shadow-[0_16px_22px_rgba(31,31,30,0.15)]"
                 >
                   <Image
                     src={activeVertical.unitImage}
@@ -214,7 +214,7 @@ export function ServicesWeOfferClient({
                     opacity: [0.32, 0.2, 0.32],
                   }}
                   transition={{ repeat: Infinity, duration: 4.2, ease: "easeInOut" }}
-                  className="absolute bottom-2 sm:bottom-4 lg:bottom-5 w-1/2 h-3 sm:h-4 lg:h-5 bg-black/20 blur-md rounded-full pointer-events-none"
+                  className="absolute bottom-2 sm:bottom-3 [@media(min-height:800px)]:lg:bottom-5 w-1/2 h-3 sm:h-4 lg:h-5 bg-black/20 blur-md rounded-full pointer-events-none"
                 />
               </div>
 
@@ -226,7 +226,7 @@ export function ServicesWeOfferClient({
                 {activeVertical.specs.map((spec, specIdx) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between px-4 sm:px-7 lg:px-8 py-3 sm:py-3.5 lg:py-4 xl:py-4.5 hover:bg-[#FAF8F5]/70 transition-colors"
+                    className="flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 lg:py-[clamp(0.5rem,1.45vh,1.125rem)] hover:bg-[#FAF8F5]/70 transition-colors"
                   >
                     {/* Parameter Label with Brand Font Index & Indicator Beacon */}
                     <div className="flex items-center gap-2.5 sm:gap-3">

@@ -90,18 +90,18 @@ export function Community() {
       className="relative w-full h-[320vh] bg-white border-b border-[#E8E2D9] z-10"
     >
       {/* Sticky Full-Viewport Stage */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center px-4 sm:px-6 lg:px-12 overflow-hidden bg-white">
-        <div className="max-w-7xl w-full mx-auto flex flex-col justify-center my-auto py-6 sm:py-8">
+      <div className="sticky top-0 min-h-screen lg:h-dvh w-full flex flex-col justify-center pt-16 pb-5 sm:pt-18 sm:pb-6 lg:pt-16 lg:pb-5 [@media(min-height:800px)]:lg:py-8 px-4 sm:px-6 lg:px-12 overflow-x-clip bg-white">
+        <div className="max-w-7xl w-full mx-auto flex flex-col justify-center my-auto">
           
           {/* Section Header: Clean title */}
-          <div className="text-center max-w-3xl mx-auto flex flex-col items-center mb-6 sm:mb-10">
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight leading-[1.28] pt-1.5 pb-1">
+          <div className="text-center max-w-3xl mx-auto flex flex-col items-center mb-4 sm:mb-6 [@media(min-height:800px)]:sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl [@media(min-height:800px)]:lg:text-5xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight leading-[1.2] [@media(min-height:800px)]:leading-[1.28] pt-1 pb-0.5 [@media(min-height:800px)]:pt-1.5 [@media(min-height:800px)]:pb-1">
               {t("about.promise.title1", "The Sarvadnya")}{" "}
               <span className="text-[#FF5500]">
                 {t("about.promise.title2", "Promise")}
               </span>
             </h2>
-            <p className="text-xs sm:text-base text-[#524E48] font-['Outfit',sans-serif] leading-relaxed mt-1.5 sm:mt-3">
+            <p className="text-xs sm:text-sm [@media(min-height:800px)]:sm:text-base text-[#524E48] font-['Outfit',sans-serif] leading-snug [@media(min-height:800px)]:leading-relaxed mt-1 sm:mt-1.5 [@media(min-height:800px)]:sm:mt-3">
               {t(
                 "about.promise.desc",
                 "We deliver uninterrupted power with rapid dispatch, meticulously maintained generator sets, and dedicated 24/7 technical engineers on site."
@@ -115,11 +115,11 @@ export function Community() {
             Right: Symmetrical square architectural image.
             (Preserved 100% on both phone and desktop as shown in user reference image)
           */}
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-12 items-center justify-items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 [@media(min-height:800px)]:lg:gap-12 items-center justify-items-center">
             
             {/* LEFT COLUMN: 2x2 Grid with gap-0 (Col 6) */}
             <div className="lg:col-span-6 w-full flex justify-center">
-              <div className="w-full max-w-[280px] sm:max-w-[420px] lg:max-w-[500px] grid grid-cols-2 gap-0 aspect-square">
+              <div className="w-full max-w-[280px] sm:max-w-[min(420px,46vh)] lg:max-w-[clamp(300px,58vh,500px)] grid grid-cols-2 gap-0 aspect-square">
                 
                 {/* Top-Left: Solid Vibrant Brand Square (Title at Bottom) */}
                 <AnimatePresence mode="wait">
@@ -129,9 +129,9 @@ export function Community() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="aspect-square bg-[#FF5500] rounded-xl sm:rounded-2xl lg:rounded-3xl p-3.5 sm:p-6 lg:p-8 flex flex-col justify-end text-white select-none shadow-md sm:shadow-lg shadow-[#FF5500]/15"
+                    className="aspect-square bg-[#FF5500] rounded-xl sm:rounded-2xl lg:rounded-3xl p-3.5 sm:p-5 [@media(min-height:800px)]:lg:p-8 flex flex-col justify-end text-white select-none shadow-md sm:shadow-lg shadow-[#FF5500]/15"
                   >
-                    <h3 className="text-xs sm:text-xl lg:text-[26px] font-extrabold text-white font-['Poppins',sans-serif] leading-tight">
+                    <h3 className="text-xs sm:text-lg lg:text-xl [@media(min-height:800px)]:lg:text-[26px] font-extrabold text-white font-['Poppins',sans-serif] leading-tight">
                       {current.title}
                     </h3>
                   </motion.div>
@@ -147,7 +147,7 @@ export function Community() {
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                     className="aspect-square flex items-center justify-center select-none"
                   >
-                    <span className="text-5xl sm:text-7xl lg:text-[104px] font-bold text-[#FF5500] font-['Poppins',sans-serif] leading-none">
+                    <span className="text-5xl sm:text-7xl lg:text-7xl [@media(min-height:800px)]:lg:text-[104px] font-bold text-[#FF5500] font-['Poppins',sans-serif] leading-none">
                       {current.num}
                     </span>
                   </motion.div>
@@ -164,9 +164,9 @@ export function Community() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="aspect-square rounded-xl sm:rounded-2xl lg:rounded-3xl border border-[#E8E2D9] p-3 sm:p-6 lg:p-7 flex flex-col justify-center bg-white/80 shadow-xs"
+                    className="aspect-square rounded-xl sm:rounded-2xl lg:rounded-3xl border border-[#E8E2D9] p-3 sm:p-4 lg:p-5 [@media(min-height:800px)]:lg:p-7 flex flex-col justify-center bg-white/80 shadow-xs"
                   >
-                    <p className="text-[10px] sm:text-xs lg:text-sm text-[#403C36] font-['Outfit',sans-serif] leading-relaxed line-clamp-4">
+                    <p className="text-[10px] sm:text-xs [@media(min-height:800px)]:lg:text-sm text-[#403C36] font-['Outfit',sans-serif] leading-snug sm:leading-relaxed line-clamp-5 lg:line-clamp-none">
                       {current.desc}
                     </p>
                   </motion.div>
@@ -177,7 +177,7 @@ export function Community() {
 
             {/* RIGHT COLUMN: Architectural Photography (Col 6) */}
             <div className="lg:col-span-6 w-full flex justify-center">
-              <div className="w-full max-w-[280px] sm:max-w-[420px] lg:max-w-[500px] h-[140px] sm:h-auto sm:aspect-square relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-[#E8E2D9] shadow-md bg-[#111315]">
+              <div className="w-full max-w-[280px] sm:max-w-[min(420px,46vh)] lg:max-w-[clamp(300px,58vh,500px)] h-[140px] sm:h-auto sm:aspect-square relative rounded-xl sm:rounded-2xl lg:rounded-3xl overflow-hidden border border-[#E8E2D9] shadow-md bg-[#111315]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`img-${activeIndex}`}

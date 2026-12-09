@@ -83,7 +83,7 @@ export const hi: Record<string, string> = {
     "services.v3.tagline": "हैवी इंडस्ट्रियल फ्लीट",
     "services.v3.subtitle": "फैक्ट्री और प्लांट के लिए नॉन-स्टॉप ताकत",
     "services.v3.desc":
-      "फैक्ट्री शटडाउन, प्लांट मेंटेनेंस और कंस्ट्रक्शन साइट्स के लिए हैवी-ड्यूटी डीज़ल जनरेटर। मजबूत बॉडी जो खराब मौसम और मोटरों के भारी लोड को आसानी से संभाल सके।",
+      "फैक्ट्री शटडाउन, प्लांट मेंटेनेंस और कंस्ट्रक्शन साइट्स के लिए हैवी-ड्यूटी डीज़ल जनरेटर। मजबूत बॉडी जो खराब मौसम और मोटरों के हेवी लोड को आसानी से संभाल सके।",
     "services.v3.cta": "इंडस्ट्रियल जनरेटर मांगें",
 
     "services.mobileHint": "बदलने के लिए टैब दबाएं या स्क्रॉल करें",
@@ -94,7 +94,7 @@ export const hi: Record<string, string> = {
     "services.v1.spec3.label": "ऑटो स्विचगियर",
     "services.v1.spec3.value": "ऑटोमैटिक मेन्स फेल्योर (AMF पैनल)",
     "services.v1.spec4.label": "ऑन-साइट सेवा",
-    "services.v1.spec4.value": "केबलिंग व ऑन-साइट ऑपरेटर उपस्थिती",
+    "services.v1.spec4.value": "केबलिंग व साइट पर ऑपरेटर मौजूद",
 
     "services.v2.spec1.label": "ग्रिड बैकअप",
     "services.v2.spec1.value": "डबल DG N+1 सिंक्रोनाइजेशन",
@@ -108,11 +108,11 @@ export const hi: Record<string, string> = {
     "services.v3.spec1.label": "पावर रेटिंग",
     "services.v3.spec1.value": "100% प्राइम कंटीन्यूअस (ISO 8528)",
     "services.v3.spec2.label": "मोटर लोड सपोर्ट",
-    "services.v3.spec2.value": "क्रेन, मोटर्स और भारी मशीनों के लिए अनुकूलित",
+    "services.v3.spec2.value": "क्रेन, मोटर्स और हेवी मशीनों के लिए खास",
     "services.v3.spec3.label": "कैनोपी सुरक्षा",
     "services.v3.spec3.value": "हैवी-गेज वेदरप्रूफ स्टील कैनोपी",
     "services.v3.spec4.label": "ब्रेकडाउन सहायता",
-    "services.v3.spec4.value": "24/7 तत्काल रिस्पॉन्स और तकनीकी सहायता",
+    "services.v3.spec4.value": "24/7 तुरंत रिस्पॉन्स और टेक्निकल सपोर्ट",
 
     // Industries / Assurances
     "industries.title": "पूरी तसल्ली के साथ अपनी बिजली का इंतजाम करें",
@@ -151,52 +151,52 @@ export const hi: Record<string, string> = {
 
     // The Sarvadnya Advantage: 4 Pillars of Operational Trust
     "advantage.eyebrow": "सर्वज्ञ एडवांटेज",
-    "advantage.title": "विश्वसनीय संचालन के ४ मुख्य स्तंभ",
-    "advantage.desc": "महाराष्ट्र के प्रमुख उद्योग, अस्पताल और भव्य सांस्कृतिक आयोजन निर्बाध और सुरक्षित बिजली के लिए सर्वज्ञ पर ही भरोसा क्यों करते हैं।",
+    "advantage.title": "भरोसेमंद सर्विस के 4 मुख्य कारण",
+    "advantage.desc": "महाराष्ट्र की बड़ी फैक्ट्रियां, अस्पताल और बड़े आयोजन बिना रुके और सुरक्षित बिजली के लिए सर्वज्ञ पर ही भरोसा क्यों करते हैं।",
 
     "advantage.pillar1.number": "01",
-    "advantage.pillar1.stat": "< ६० मिनट",
-    "advantage.pillar1.statLabel": "त्वरित डिस्पैच",
-    "advantage.pillar1.tagline": "आपातकालीन त्वरित डिलीवरी",
-    "advantage.pillar1.title": "रेडी ट्रांजिट फ्लीट और तत्काल रवानगी",
-    "advantage.pillar1.desc": "छत्रपति संभाजीनगर और पुणे में तैनात विशेष फ्लीट सुनिश्चित करती है कि किसी भी आपात स्थिति में जनरेटर ६० मिनट के भीतर आपकी साइट पर पहुंच जाए।",
-    "advantage.pillar1.standard": "जीपीएस मॉनिटर्ड • फ्यूल लोडेड • २४/७ रेडी स्टैंडबाय",
-    "advantage.pillar1.f1": "त्वरित कनेक्शन के लिए तैयार डिस्ट्रीब्यूशन पैनल",
-    "advantage.pillar1.f2": "एमआईडीसी इंडस्ट्रियल जोन्स के लिए प्राथमिकता रूट",
-    "advantage.pillar1.f3": "ऑन-बोर्ड ५० मीटर तक के हेवी-ड्यूटी केबल्स",
+    "advantage.pillar1.stat": "< 60 मिनट",
+    "advantage.pillar1.statLabel": "तुरंत डिलीवरी",
+    "advantage.pillar1.tagline": "इमरजेंसी में तेज़ डिलीवरी",
+    "advantage.pillar1.title": "रेडी ट्रांजिट फ्लीट और तुरंत रवानगी",
+    "advantage.pillar1.desc": "छत्रपति संभाजीनगर और पुणे में तैयार हमारी गाड़ियां सुनिश्चित करती हैं कि किसी भी इमरजेंसी में जनरेटर 60 मिनट के अंदर आपकी साइट पर पहुंच जाए।",
+    "advantage.pillar1.standard": "जीपीएस ट्रैकिंग • डीज़ल भरा हुआ • 24/7 रेडी स्टैंडबाय",
+    "advantage.pillar1.f1": "तुरंत कनेक्शन के लिए तैयार डिस्ट्रिब्यूशन पैनल",
+    "advantage.pillar1.f2": "MIDC इंडस्ट्रियल इलाकों के लिए तेज़ रूट",
+    "advantage.pillar1.f3": "गाड़ी में 50 मीटर तक के हेवी-ड्यूटी केबल साथ",
 
     "advantage.pillar2.number": "02",
-    "advantage.pillar2.stat": "< ७५ dBA",
-    "advantage.pillar2.statLabel": "अति शांत",
-    "advantage.pillar2.tagline": "अस्पताल-ग्रेड पूर्ण शांति",
+    "advantage.pillar2.stat": "< 75 dBA",
+    "advantage.pillar2.statLabel": "सुपर साइलेंट",
+    "advantage.pillar2.tagline": "अस्पताल जैसी पूरी शांति",
     "advantage.pillar2.title": "CPCB-IV+ सुपर साइलेंट कैनोपी",
-    "advantage.pillar2.desc": "विशेष मल्टी-चेंबर साउंडप्रूफिंग और वाइब्रेशन डैम्पनिंग के साथ, अस्पतालों, वीआईपी शादियों और कॉर्पोरेट आयोजनों में बिना किसी शोर के निर्बाध बिजली।",
-    "advantage.pillar2.standard": "CPCB-IV+ प्रमाणित • ISO 3744 टेस्ट • रिहायशी सुरक्षित",
-    "advantage.pillar2.f1": "उच्च घनत्व रॉकवूल इंसुलेशन लाइनिंग",
-    "advantage.pillar2.f2": "लो-फ्रीक्वेंसी रेजिडेंशियल एग्जॉस्ट मफलर",
-    "advantage.pillar2.f3": "१ मीटर की दूरी पर केवल ७५ dBA से कम की मंद ध्वनि",
+    "advantage.pillar2.desc": "खास साउंडप्रूफिंग और वाइब्रेशन कंट्रोल के साथ, अस्पतालों, वीआईपी शादियों और कॉर्पोरेट इवेंट्स में बिना किसी शोर के लगातार बिजली।",
+    "advantage.pillar2.standard": "CPCB-IV+ सर्टिफाइड • ISO 3744 टेस्टेड • रिहायशी इलाकों के लिए सुरक्षित",
+    "advantage.pillar2.f1": "हाई-डेंसिटी रॉकवूल साउंडप्रूफ लाइनिंग",
+    "advantage.pillar2.f2": "कम आवाज़ वाला रेजिडेंशियल एग्जॉस्ट साइलेंसर",
+    "advantage.pillar2.f3": "1 मीटर की दूरी पर 75 dBA से भी कम आवाज़",
 
     "advantage.pillar3.number": "03",
-    "advantage.pillar3.stat": "२४/७ क्रू",
+    "advantage.pillar3.stat": "24/7 टीम",
     "advantage.pillar3.statLabel": "ऑन-साइट ऑपरेटर",
-    "advantage.pillar3.tagline": "टर्नकी फ्यूल व तैनात इंजीनियर्स",
-    "advantage.pillar3.title": "प्रमाणित तकनीशियन और निरंतर रिफ्यूलिंग",
-    "advantage.pillar3.desc": "हर किराए के साथ साइट पर प्रमाणित इलेक्ट्रिकल तकनीशियन तैनात रहते हैं, जो लोड और वोल्टेज की निगरानी करते हैं, साथ ही डीजल की निरंतर आपूर्ति सुनिश्चित की जाती है।",
-    "advantage.pillar3.standard": "प्रमाणित तकनीशियन • संपूर्ण फ्यूल लॉजिस्टिक्स • शून्य रुकावट",
-    "advantage.pillar3.f1": "कार्यक्रम या शिफ्ट के दौरान समर्पित ऑपरेटर की उपस्थिति",
-    "advantage.pillar3.f2": "टैंक ३०% से कम होने से पहले ऑटोमैटिक डीजल रिफिलिंग",
-    "advantage.pillar3.f3": "निरंतर थर्मल स्कैनिंग व लोड बैलेंस मॉनिटरिंग",
+    "advantage.pillar3.tagline": "डीज़ल सप्लाई व तैनात टेक्नीशियन",
+    "advantage.pillar3.title": "ट्रेंड टेक्नीशियन और लगातार डीज़ल सप्लाई",
+    "advantage.pillar3.desc": "हर बुकिंग के साथ साइट पर ट्रेंड इलेक्ट्रिकल टेक्नीशियन मौजूद रहते हैं, जो लोड और वोल्टेज संभालते हैं और समय पर डीज़ल की सप्लाई पक्की करते हैं।",
+    "advantage.pillar3.standard": "ट्रेंड टेक्नीशियन • पूरी डीज़ल व्यवस्था • जीरो रुकावट",
+    "advantage.pillar3.f1": "इवेंट या शिफ्ट के दौरान ऑपरेटर हर समय मौजूद",
+    "advantage.pillar3.f2": "टैंक 30% से कम होने से पहले ऑटोमैटिक डीज़ल रिफिलिंग",
+    "advantage.pillar3.f3": "लगातार तापमान व लोड बैलेंस की जांच",
 
     "advantage.pillar4.number": "04",
-    "advantage.pillar4.stat": "९९.९८%",
+    "advantage.pillar4.stat": "99.98%",
     "advantage.pillar4.statLabel": "अपटाइम गारंटी",
-    "advantage.pillar4.tagline": "डबल डीजी N+1 रिडंडेंसी",
+    "advantage.pillar4.tagline": "डबल डीजी N+1 बैकअप",
     "advantage.pillar4.title": "डबल डीजी ऑटोमैटिक सिंक्रोनाइज़ेशन",
-    "advantage.pillar4.desc": "अस्पतालों और बड़े कॉन्सर्ट्स जैसे संवेदनशील स्थानों के लिए ट्विन-डीजी सेटअप और मिलीसेकंड AMF ऑटो-ट्रांसफर पैनल, ताकि एक पल के लिए भी बिजली न रुके।",
-    "advantage.pillar4.standard": "N+1 रिडंडेंसी • मिलीसेकंड AMF ट्रांसफर • शून्य ब्लैकआउट",
-    "advantage.pillar4.f1": "सहज लोड शेयरिंग के लिए डिजिटल ऑटो-सिंक्रोनाइज़ेशन",
-    "advantage.pillar4.f2": "ग्रिड फेल होने पर मिलीसेकंड में ऑटोमैटिक ट्रांसफर",
-    "advantage.pillar4.f3": "ISO 8528 मानकों के अनुसार १००% प्राइम रेटिंग",
+    "advantage.pillar4.desc": "अस्पतालों और बड़े कॉन्सर्ट्स जैसी ज़रूरी जगहों के लिए डबल-डीजी सेटअप और तुरंत AMF ऑटो-ट्रांसफर पैनल, ताकि एक सेकंड के लिए भी बिजली न रुके।",
+    "advantage.pillar4.standard": "N+1 बैकअप • तुरंत AMF ट्रांसफर • जीरो ब्लैकआउट",
+    "advantage.pillar4.f1": "आसान लोड शेयरिंग के लिए डिजिटल ऑटो-सिंक्रोनाइज़ेशन",
+    "advantage.pillar4.f2": "बिजली जाने पर सेकंड भर में ऑटोमैटिक स्विच",
+    "advantage.pillar4.f3": "ISO 8528 नियमों के हिसाब से 100% प्राइम रेटिंग",
 
     "range.eyebrow": "फ्लीट स्पेक्ट्रम • 125 से 300 kVA",
     "range.title": "5 kVA से 300 kVA तक का जनरेटर कलेक्शन",
@@ -233,8 +233,8 @@ export const hi: Record<string, string> = {
 
     "range.gen300.badge": "300 kVA",
     "range.gen300.title": "300 kVA एंटरप्राइज पावर स्टेशन",
-    "range.gen300.app": "भारी निर्माण, बड़े एक्सपो और मल्टी-मेगावाट ग्रिड",
-    "range.gen300.desc": "बड़े औद्योगिक परिसरों, कई दिनों के संगीत समारोहों और बुनियादी ढांचा परियोजनाओं के लिए अधिकतम क्षमता वाला जनरेटर।",
+    "range.gen300.app": "बड़ा कंस्ट्रक्शन, बड़े एक्सपो और मल्टी-मेगावाट ग्रिड",
+    "range.gen300.desc": "बड़ी फैक्ट्रियों, कई दिनों के म्यूजिक कॉन्सर्ट्स और इंफ्रास्ट्रक्चर प्रोजेक्ट्स के लिए सबसे ज़्यादा क्षमता वाला जनरेटर।",
 
     // Solutions / Process
     "solutions.title": "ज़रूरत बताने से लेकर जनरेटर आने तक का आसान तरीका",
@@ -281,7 +281,7 @@ export const hi: Record<string, string> = {
     "blog.post1.cat": "इवेंट पावर गाइड",
     "blog.post1.title": "आउटडोर शादी के लिए कितने kVA का जनरेटर चाहिए?",
     "blog.post1.desc": "लाइटिंग, एसी, कैटरिंग और साउंड सिस्टम का सही लोड जोड़कर जनरेटर की सही क्षमता चुनने का आसान तरीका।",
-    "blog.post2.cat": "ध्वनि नियम",
+    "blog.post2.cat": "शोर के नियम",
     "blog.post2.title": "शहर में आयोजनों के लिए CPCB-II साइलेंट जनरेटर क्यों ज़रूरी हैं?",
     "blog.post2.desc": "बिना किसी पुलिस या सोसाइटी की आपत्ति के रात में भी शांति से आयोजन चलाने के नियम।",
     "blog.post3.cat": "इंडस्ट्रियल पावर",
@@ -360,8 +360,8 @@ export const hi: Record<string, string> = {
     "footer.desc":
       "नासिक और पूरे महाराष्ट्र में 5 kVA से 250+ kVA तक के साइलेंट डीज़ल जनरेटर किराये पर उपलब्ध।",
     "footer.brandBio":
-      "2010 से पूरे भारत में विश्वसनीय बिजली समाधान प्रदान कर रहे हैं। हम औद्योगिक और आवासीय ज़रूरतों के लिए हाई-परफॉर्मेंस जनरेटर किराये और रखरखाव में माहिर हैं।",
-    "footer.quickLinks": "त्वरित लिंक्स",
+      "2010 से भरोसेमंद बिजली सप्लाई दे रहे हैं। हम फैक्ट्रियों, इवेंट्स और घरेलू ज़रूरतों के लिए बढ़िया जनरेटर रेंटल और मेंटेनेंस सर्विस में माहिर हैं।",
+    "footer.quickLinks": "ज़रूरी लिंक",
     "footer.home": "होम",
     "footer.aboutUs": "हमारे बारे में",
     "footer.fleet": "जनरेटर फ्लीट",
@@ -370,18 +370,18 @@ export const hi: Record<string, string> = {
     "footer.contactInfo": "संपर्क जानकारी",
     "footer.callSupport": "कॉल सपोर्ट",
     "footer.emailUs": "ईमेल करें",
-    "footer.location": "स्थान",
+    "footer.location": "पता",
     "footer.locationAddress": "इंदिरा नगर, नासिक",
     "footer.newsletter": "न्यूज़लेटर",
     "footer.newsletterDesc":
-      "बिजली प्रबंधन और जनरेटर मेंटेनेंस से जुड़ी नई जानकारी पाने के लिए सब्सक्राइब करें।",
-    "footer.subscribed": "सफलतापूर्वक सब्सक्राइब किया गया!",
+      "पावर मैनेजमेंट और जनरेटर मेंटेनेंस से जुड़ी नई जानकारी पाने के लिए सब्सक्राइब करें।",
+    "footer.subscribed": "सब्सक्राइब हो गया!",
     "footer.emailPlaceholder": "आपका ईमेल पता",
     "footer.subscribeAria": "न्यूज़लेटर सब्सक्राइब करें",
     "footer.secureEncrypted": "सुरक्षित और एन्क्रिप्टेड",
-    "footer.copyright": "© 2026 सर्वज्ञ जनरेटर्स। सर्वाधिकार सुरक्षित।",
-    "footer.privacyPolicy": "गोपनीयता नीति",
-    "footer.cookiePolicy": "कुकी नीति",
+    "footer.copyright": "© 2026 सर्वज्ञ जनरेटर्स। सभी अधिकार सुरक्षित।",
+    "footer.privacyPolicy": "प्राइवेसी पॉलिसी",
+    "footer.cookiePolicy": "कुकी पॉलिसी",
     "footer.termsOfService": "सेवा की शर्तें",
     "footer.dispatchHotline": "24 घंटे हेल्पलाइन",
     "footer.requestQuote": "कोटेशन मांगें",
@@ -396,7 +396,7 @@ export const hi: Record<string, string> = {
     "footer.account": "खाता",
     "footer.termsOfRental": "किराये के नियम व शर्तें",
     "footer.coverageTag": "नासिक और पूरे महाराष्ट्र में",
-    "footer.rightsReserved": "सर्वज्ञ जनरेटर्स। सर्वाधिकार सुरक्षित।",
+    "footer.rightsReserved": "सर्वज्ञ जनरेटर्स। सभी अधिकार सुरक्षित।",
 
     // About Page - Hero
     "about.hero.tagline": "स्थापना 2009 • नासिक, महाराष्ट्र • 17 साल का बेहतरीन अनुभव",
@@ -424,7 +424,7 @@ export const hi: Record<string, string> = {
     "about.story.p1":
       "सर्वज्ञ जनरेटर्स की शुरुआत 2009 में एक साफ़ सोच के साथ हुई थी: नासिक और आसपास के इलाकों में दुकानों, शादियों, कंस्ट्रक्शन साइटों और फैक्ट्रियों को सही रेट पर भरोसेमंद बिजली बैकअप देना।",
     "about.story.p2":
-      "सिर्फ एक डीज़ल जनरेटर से शुरू हुआ यह सफर आज शहर की सबसे भरोसेमंद जनरेटर रेंटल कंपनी बन चुका है। हम अपनी विश्वसनीयता, तुरंत सर्विस और पक्के सपोर्ट के लिए जाने जाते हैं, ताकि हमारे ग्राहकों का काम कभी बिजली की वजह से न रुके।",
+      "सिर्फ एक डीज़ल जनरेटर से शुरू हुआ यह सफर आज शहर की सबसे भरोसेमंद जनरेटर रेंटल कंपनी बन चुका है। हम अपने पक्के भरोसे, तुरंत सर्विस और बढ़िया सपोर्ट के लिए जाने जाते हैं, ताकि हमारे ग्राहकों का काम कभी बिजली की वजह से न रुके।",
     "about.story.quote":
       "भरोसेमंद जनरेटर, साफ़ और पक्के रेट, और 24 घंटे मैकेनिक सपोर्ट ही हमें छोटी और लंबी अवधि की बिजली ज़रूरतों के लिए ग्राहकों की पहली पसंद बनाते हैं।",
     "about.story.badgeYear": "2009",
@@ -469,14 +469,14 @@ export const hi: Record<string, string> = {
       "खुद की ट्रांसपोर्ट गाड़ियों के साथ नासिक और आसपास के जिलों में तुरंत डिलीवरी के लिए तैयार।",
 
     // About Page - Innovation & Fleet (Kinetic Editorial Roster)
-    "about.innovation.eyebrow": "अधिकृत टीयर-1 ओईएम डीजी सेट फ्लीट",
+    "about.innovation.eyebrow": "असली (OEM) ब्रांड के डीजी सेट फ्लीट",
     "about.innovation.title1": "भविष्य की तैयारी और",
     "about.innovation.title2": "आधुनिक तकनीक",
     "about.innovation.desc":
       "सर्वज्ञ जनरेटर्स कम डीज़ल खपत, नए CPCB सर्टिफाइड साइलेंट जनरेटर और आधुनिक तकनीकों के साथ पूरे महाराष्ट्र में अपनी फ्लीट का विस्तार कर रहा है, ताकि हर इवेंट और फैक्ट्री को बेहतरीन सर्विस मिले।",
     "about.innovation.viewUnits": "फ्लीट देखें",
-    "about.innovation.acousticStandard": "ध्वनि नियंत्रण मानक",
-    "about.innovation.compliance": "CPCB-IV+ प्रमाणित",
+    "about.innovation.acousticStandard": "आवाज़ का स्तर",
+    "about.innovation.compliance": "CPCB-IV+ सर्टिफाइड",
     "about.innovation.cumminsBrand": "कमिंस",
     "about.innovation.kirloskarBrand": "किर्लोस्कर",
     "about.innovation.hondaBrand": "होंडा",
@@ -496,8 +496,8 @@ export const hi: Record<string, string> = {
     "about.innovation.mahindraBestFor": "कंस्ट्रक्शन साइट्स, भारी मशीनरी और इवेंट्स",
     "about.innovation.mahindraTech": "CRDi फ्यूल इंजेक्शन • तुरंत कोल्ड-स्टार्ट • बेहतरीन माइलेज",
     "about.innovation.leylandType": "हाई-टॉर्क इंडस्ट्रियल",
-    "about.innovation.leylandBestFor": "भारी मोटर लोड, खदानें और 24/7 इंडस्ट्रियल कार्य",
-    "about.innovation.leylandTech": "लगातार भारी लोड संभालने की क्षमता • हाई थर्मल एंड्योरेंस",
+    "about.innovation.leylandBestFor": "हेवी मोटर लोड, खदानें और 24/7 इंडस्ट्रियल काम",
+    "about.innovation.leylandTech": "लगातार हेवी लोड संभालने की क्षमता • कम गर्म होने वाला इंजन",
 
     // About Page - Timeline
     "about.timeline.title": "सफलता के मील के पत्थर",
@@ -555,19 +555,19 @@ export const hi: Record<string, string> = {
     "generators.hero.findGenerators": "उपलब्ध जेनरेटर देखें",
 
     // Generator Hero Concept 1 Sequential Kinetic Slider
-    "generators.hero.s1.tab": "01 औद्योगिक",
+    "generators.hero.s1.tab": "01 इंडस्ट्रियल",
     "generators.hero.s1.tag": "01 / 04 • CPCB-IV+ हेवी प्राइम फ्लीट",
-    "generators.hero.s1.title1": "औद्योगिक हेवी प्राइम पावर।",
-    "generators.hero.s1.title2": "उत्पादन में शून्य रुकावट।",
-    "generators.hero.s1.desc": "125 से 250 kVA सिंक्रोनाइज़्ड साइलेंट जनरेटर, 24/7 निरंतर फैक्ट्रियों और भारी मशीनों के लिए महाराष्ट्र भर में उपलब्ध।",
+    "generators.hero.s1.title1": "इंडस्ट्रियल हेवी प्राइम पावर।",
+    "generators.hero.s1.title2": "काम में कोई रुकावट नहीं।",
+    "generators.hero.s1.desc": "125 से 250 kVA सिंक्रोनाइज़्ड साइलेंट जनरेटर, 24/7 लगातार फैक्ट्रियों और हेवी मशीनों के लिए महाराष्ट्र भर में उपलब्ध।",
     "generators.hero.s1.stat": "250 kVA",
     "generators.hero.s1.sub": "सिंक्रोनाइज़्ड प्राइम पावर",
 
-    "generators.hero.s2.tab": "02 उत्सव व शादियां",
+    "generators.hero.s2.tab": "02 शादी व इवेंट्स",
     "generators.hero.s2.tag": "02 / 04 • अल्ट्रा-साइलेंट सीरीज",
-    "generators.hero.s2.title1": "भव्य विवाह व उत्सव।",
-    "generators.hero.s2.title2": "बिना किसी आवाज की शांति।",
-    "generators.hero.s2.desc": "5 से 62.5 kVA सुपर-साइलेंट जनरेटर, वेडिंग लॉन, जर्मन एसी डोम और स्टेज लाइटिंग के लिए बिना आवाज और कंपकंपी के।",
+    "generators.hero.s2.title1": "बड़ी शादियां और इवेंट्स।",
+    "generators.hero.s2.title2": "बिना किसी शोर की शांति।",
+    "generators.hero.s2.desc": "5 से 62.5 kVA सुपर-साइलेंट जनरेटर, वेडिंग लॉन, जर्मन AC डोम और स्टेज लाइटिंग के लिए बिना आवाज़ और कंपन के।",
     "generators.hero.s2.stat": "< 65 dBA",
     "generators.hero.s2.sub": "सुपर-साइलेंट साउंडप्रूफ",
 
@@ -575,15 +575,15 @@ export const hi: Record<string, string> = {
     "generators.hero.s3.tag": "03 / 04 • मेडिकल ग्रेड बैकअप",
     "generators.hero.s3.title1": "हॉस्पिटल लाइफलाइन पावर।",
     "generators.hero.s3.title2": "तुरंत ऑटोमैटिक AMF स्विच।",
-    "generators.hero.s3.desc": "आईसीयू, ऑपरेशन थिएटर और ऑक्सीजन प्लांट के लिए ऑटोमैटिक स्विचिंग के साथ 100% भरोसेमंद बैकअप।",
+    "generators.hero.s3.desc": "ICU, ऑपरेशन थिएटर और ऑक्सीजन प्लांट के लिए ऑटोमैटिक स्विच के साथ 100% भरोसेमंद बैकअप।",
     "generators.hero.s3.stat": "< 10 से.",
     "generators.hero.s3.sub": "ऑटोमैटिक मेन्स ट्रांसफर",
 
-    "generators.hero.s4.tab": "04 त्वरित रवानगी",
+    "generators.hero.s4.tab": "04 तुरंत डिलीवरी",
     "generators.hero.s4.tag": "04 / 04 • 24/7 तुरंत सर्विस",
-    "generators.hero.s4.title1": "मोबाइल ट्रेलर जनरेटर।",
-    "generators.hero.s4.title2": "60 मिनट में साइट पर हाजिर।",
-    "generators.hero.s4.desc": "ट्रेलर और ट्रक पर लगे मोबाइल जनरेटर्स, कुशल मैकेनिकों के साथ पूरे महाराष्ट्र में तत्काल रवाना होने के लिए तैयार।",
+    "generators.hero.s4.title1": "तुरंत चलने वाले जेनरेटर की सर्विस।",
+    "generators.hero.s4.title2": "60 मिनट में इमरजेंसी सप्लाई शुरू।",
+    "generators.hero.s4.desc": "ट्रेलर और ट्रक पर लगे मोबाइल जनरेटर्स, ट्रेंड मैकेनिकों के साथ पूरे महाराष्ट्र में तुरंत भेजने के लिए तैयार।",
     "generators.hero.s4.stat": "< 60 मि.",
     "generators.hero.s4.sub": "तुरंत ऑन-साइट रवानगी",
 
@@ -609,7 +609,7 @@ export const hi: Record<string, string> = {
     "generators.gallery.loading": "जेनरेटर लोड हो रहे हैं...",
 
     // Generator Page - Card Specs
-    "generators.card.from": "न्यूनतम",
+    "generators.card.from": "शुरुआती रेट",
     "common.hours": "घंटे",
     "common.included": "शामिल",
     "common.standard": "स्टैंडर्ड",
@@ -619,7 +619,7 @@ export const hi: Record<string, string> = {
     "generators.card.phase": "फेज़",
     "generators.card.perDay": "/ दिन",
     "generators.card.viewDetails": "पूरी जानकारी देखें",
-    "generators.card.compare": "तुलना करें",
+    "generators.card.compare": "कंपेयर करें",
     "generators.card.addToQuote": "कोटेशन में जोड़ें",
     "generators.card.addedToQuote": "जुड़ गया",
 
@@ -627,13 +627,13 @@ export const hi: Record<string, string> = {
     "generators.compare.title1": "अपनी ज़रूरत के लिए सही",
     "generators.compare.title2": "जेनरेटर चुनें",
     "generators.compare.desc":
-      "हमारे जेनरेटरों की आमने-सामने तुलना करें। हमने सारी जानकारी आसान भाषा में रखी है ताकि आप अपनी ज़रूरत अनुसार सही जेनरेटर चुन सकें।",
+      "हमारे जेनरेटरों को आमने-सामने रखकर देखें। हमने सारी जानकारी आसान भाषा में रखी है ताकि आप अपनी ज़रूरत अनुसार सही जेनरेटर चुन सकें।",
     "generators.compare.howLongRuns": "लगातार कितने घंटे चलेगा",
-    "generators.compare.fuelType": "ईंधन का प्रकार",
+    "generators.compare.fuelType": "फ्यूल टाइप",
     "generators.compare.noiseLevel": "आवाज़ का स्तर",
     "generators.compare.autoStart": "ऑटो स्टार्ट (AMF)",
     "generators.compare.remoteMonitoring": "रिमोट मॉनिटरिंग",
-    "generators.compare.compareFleet": "जेनरेटरों की तुलना करें",
+    "generators.compare.compareFleet": "जेनरेटर कंपेयर करें",
     "generators.compare.highlightDiff": "अंतर दिखाएं",
     "generators.compare.restore3": "3 यूनिट रीसेट करें",
     "generators.compare.clearAll": "सभी हटाएं",
@@ -642,7 +642,7 @@ export const hi: Record<string, string> = {
     "generators.compare.unit": "यूनिट",
     "generators.specs.powerOutput": "पावर आउटपुट",
     "generators.specs.phaseVoltage": "फेज और वोल्टेज",
-    "generators.specs.fuelSystem": "ईंधन प्रणाली",
+    "generators.specs.fuelSystem": "फ्यूल सिस्टम",
     "generators.specs.fuelTankRun": "फ्यूल टैंक और रनटाइम",
     "generators.specs.acousticEnclosure": "साउंडप्रूफ कैनोपी",
     "generators.specs.compliance": "सर्टिफिकेशन",
@@ -650,23 +650,23 @@ export const hi: Record<string, string> = {
     "generators.specs.standardReservoir": "स्टैंडर्ड फ्लीट टैंक",
     "generators.specs.runtime": "रनटाइम",
     "generators.specs.silentCanopy": "CPCB-II सुपर साइलेंट कैनोपी",
-    "generators.specs.certified": "प्रमाणित",
+    "generators.specs.certified": "सर्टिफाइड",
     "generators.specs.stage": "स्टेज",
     "common.day": "दिन",
     "common.liters": "लीटर",
-    "generators.compare.comparing": "तुलना कर रहे हैं",
+    "generators.compare.comparing": "कंपेयर कर रहे हैं",
     "generators.compare.units": "चुने हुए जनरेटर",
     "generators.compare.unitsPlural": "चुने हुए जनरेटर",
     "generators.compare.change": "बदलें",
     "generators.compare.book": "बुक करें",
     "generators.compare.addGen": "जेनरेटर जोड़ें",
-    "generators.compare.addComparison": "तुलना में जोड़ें",
+    "generators.compare.addComparison": "कंपेयर में जोड़ें",
     "generators.compare.selectReplacement": "दूसरा जेनरेटर चुनें",
     "generators.compare.replacing": "इसकी जगह",
     "generators.compare.included": "शामिल है",
     "generators.compare.standard": "स्टैंडर्ड",
     "generators.compare.active": "चुना हुआ",
-    "generators.compare.swipeSpecs": "← खूबियों की तुलना करने के लिए कार्ड स्वाइप करें →",
+    "generators.compare.swipeSpecs": "← खूबियां कंपेयर करने के लिए कार्ड स्वाइप करें →",
     "generators.compare.chooseSilent": "हमारे वेरिफाइड सायलेंट फ्लीट में से चुनें",
     "generators.compare.helpTitle1": "सही चुनाव में",
     "generators.compare.helpTitle2": "मदद चाहिए?",
@@ -728,9 +728,9 @@ export const hi: Record<string, string> = {
     "blog.grid.post3.title": "डीज़ल की बचत: लंबे समय के रेंटल के लिए कारगर तरीके",
     "blog.grid.post3.excerpt":
       "हफ्तों तक चलने वाली साइटों पर सही kVA चुनकर डीज़ल की खपत कम करने के आसान उपाय।",
-    "blog.grid.post4.title": "सर्वज्ञ जनरेटर्स कैसे नासिक के औद्योगिक विकास को दे रहा है निर्बाध बिजली",
+    "blog.grid.post4.title": "सर्वज्ञ जनरेटर्स कैसे नासिक की इंडस्ट्री को दे रहा है लगातार बिजली",
     "blog.grid.post4.excerpt":
-      "अंबड, सातपुर और सिन्नर एमआईडीसी की फैक्ट्रियों को तुरंत जनरेटर भेजकर काम को रफ्तार देना।",
+      "अंबड, सातपुर और सिन्नर MIDC की फैक्ट्रियों को तुरंत जनरेटर भेजकर काम को रफ्तार देना।",
     "blog.grid.post5.title": "शोर-शराबा बंद: हमारे साउंडप्रूफ कैनोपी कैसे काम करते हैं",
     "blog.grid.post5.excerpt":
       "CPCB-II सर्टिफाइड कैनोपी, साइलेंसर और एयरफ्लो सिस्टम जो आवाज़ को रखते हैं बिल्कुल शांत।",
@@ -745,7 +745,7 @@ export const hi: Record<string, string> = {
     "blog.detail.share": "शेयर करें",
     "blog.detail.linkCopied": "लिंक कॉपी हो गया",
     "blog.detail.introLead":
-      "इस विस्तृत गाइड में, हम उन मुख्य बातों को समझेंगे जो नासिक में बड़े आयोजनों और औद्योगिक कार्यों के लिए बिजली प्रबंधन को सफल बनाती हैं।",
+      "इस पूरी गाइड में, हम उन जरूरी बातों को समझेंगे जो नासिक में बड़े इवेंट्स और फैक्ट्रियों के काम के लिए बिजली की सप्लाई को सफल बनाती हैं।",
     "blog.detail.introTitle": "भरोसेमंद बिजली का महत्व",
     "blog.detail.introP":
       "जब आप किसी भव्य शादी की योजना बना रहे हों या 24 घंटे चलने वाली फैक्ट्री संभाल रहे हों, तो बिजली सिर्फ एक सुविधा नहीं, बल्कि आपके पूरे काम की रीढ़ होती है। सिर्फ एक मिनट की बिजली कटौती भी भारी नुकसान या जीवन के सबसे खास उत्सव में खलल डाल सकती है।",
@@ -770,10 +770,10 @@ export const hi: Record<string, string> = {
     "blog.sidebar.requestConsultation": "सलाह लें",
 
     // Blog Related Articles
-    "blog.related.title": "संबंधित लेख",
+    "blog.related.title": "मिलते-जुलते आर्टिकल",
     "blog.related.viewAll": "सभी देखें",
     "blog.related.post1": "लंबे समय के रेंटल के लिए डीज़ल की बचत",
-    "blog.related.post2": "हम कैसे नासिक के औद्योगिक विकास को दे रहे हैं रफ्तार",
+    "blog.related.post2": "हम कैसे नासिक की इंडस्ट्री को दे रहे हैं रफ्तार",
     "blog.related.post3": "आउटडोर कॉन्सर्ट के लिए बिजली का इंतज़ाम",
 
     // Services Page - Hero
@@ -810,18 +810,18 @@ export const hi: Record<string, string> = {
     "services.workflow.titlePart1": "किराया प्रक्रिया कैसे काम करती है —",
     "services.workflow.titlePart2": "आसान 4 चरण",
     "services.workflow.subtitle":
-      "लोड की जांच से लेकर ऑन-साइट डिलीवरी और 24/7 ऑपरेटर सपोर्ट तक, जनरेटर किराए पर लेना बेहद आसान और पारदर्शी है।",
+      "लोड की जांच से लेकर ऑन-साइट डिलीवरी और 24/7 ऑपरेटर सपोर्ट तक, जनरेटर किराए पर लेना बेहद आसान और साफ़-सुथरा है।",
     "services.workflow.stage1.title": "साइट और लोड की जांच",
     "services.workflow.stage1.desc":
       "हमारे अनुभवी इंजीनियर आपकी साइट का लोड और जगह देखकर बिल्कुल सटीक kVA का जनरेटर तय करते हैं ताकि कोई ट्रिपिंग न हो।",
     "services.workflow.stage1.deliverable": "सटीक लोड क्षमता चयन",
-    "services.workflow.stage2.title": "सही डीजी सेट और पारदर्शी कोटेशन",
+    "services.workflow.stage2.title": "सही डीजी सेट और साफ़ कोटेशन",
     "services.workflow.stage2.desc":
-      "5kVA से 250kVA तक के हमारे बेड़े में से सही जनरेटर, AMF ऑटो पैनल और स्पष्ट किराये की शर्तों के साथ तुरंत कोटेशन।",
-    "services.workflow.stage2.deliverable": "स्पष्ट व पारदर्शी दरें",
+      "5kVA से 250kVA तक के हमारे बेड़े में से सही जनरेटर, AMF ऑटो पैनल और साफ़ किराये की शर्तों के साथ तुरंत कोटेशन।",
+    "services.workflow.stage2.deliverable": "साफ़-सुथरे और पक्के रेट",
     "services.workflow.stage3.title": "तेज़ डिलीवरी और वायरिंग",
     "services.workflow.stage3.desc":
-      "नासिक और पूरे महाराष्ट्र में सुरक्षित क्रेन अनलोडिंग, वाटरप्रूफ डिस्ट्रीब्यूशन पैनल और हैवी केबलिंग के साथ पूर्ण इंस्टॉलेशन।",
+      "नासिक और पूरे महाराष्ट्र में सुरक्षित क्रेन अनलोडिंग, वाटरप्रूफ डिस्ट्रीब्यूशन पैनल और हेवी केबलिंग के साथ पूरा सेटअप।",
     "services.workflow.stage3.deliverable": "तुरंत ऑन-साइट इंस्टॉलेशन",
     "services.workflow.stage4.title": "24/7 ऑपरेटर और डीज़ल सपोर्ट",
     "services.workflow.stage4.desc":
@@ -829,9 +829,9 @@ export const hi: Record<string, string> = {
     "services.workflow.stage4.deliverable": "100% लगातार बिजली की गारंटी",
 
     // Services Page - Success Stories
-    "services.stories.tagline": "संतुष्ट ग्राहक और सिद्ध परिणाम",
-    "services.stories.title": "महाराष्ट्र के प्रमुख प्रोजेक्ट्स को मिली अटूट ऊर्जा",
-    "services.stories.subtitle": "जानिए कैसे प्रमुख उद्योग, बड़े अस्पताल और भव्य महोत्सव सर्वज्ञ के साथ 100% निर्बाध बिजली बनाए रखते हैं।",
+    "services.stories.tagline": "संतुष्ट ग्राहक और पक्के नतीजे",
+    "services.stories.title": "महाराष्ट्र के बड़े प्रोजेक्ट्स को मिली लगातार बिजली",
+    "services.stories.subtitle": "जानिए कैसे बड़ी फैक्ट्रियां, अस्पताल और बड़े आयोजन सर्वज्ञ के साथ 100% बिना रुके बिजली पाते हैं।",
 
     // Story 1: Kirloskar Heavy Forge (Industrial)
     "services.stories.s1.metric": "४५ दिनों में ०% बिजली रुकावट",
@@ -841,7 +841,7 @@ export const hi: Record<string, string> = {
     "services.stories.s1.logo": "KIRLOSKAR FORGE",
 
     // Story 2: Sahyadri Super Speciality Hospital (Healthcare)
-    "services.stories.s2.metric": "७२ घंटे लगातार निर्बाध बैकअप",
+    "services.stories.s2.metric": "72 घंटे लगातार बिना रुके बैकअप",
     "services.stories.s2.quote": "आईसीयू और ऑपरेशन थिएटर में वोल्टेज का हल्का सा भी उतार-चढ़ाव बर्दाश्त नहीं किया जा सकता। सर्वज्ञ के CPCB-IV+ सायलेंट सेट्स बिना किसी कंपन या आवाज़ के शांत बिजली देते रहे।",
     "services.stories.s2.author": "डॉ. सुनीता देशमुख",
     "services.stories.s2.role": "मेडिकल सुपरिंटेंडेंट, सह्याद्री मल्टी-स्पेशियलिटी",
@@ -855,14 +855,14 @@ export const hi: Record<string, string> = {
     "services.stories.s3.logo": "ROYAL MARATHA",
 
     // Story 4: Maharashtra Infra & Metro Rail (Infrastructure)
-    "services.stories.s4.metric": "< ४५ मिनट में त्वरित रवानगी",
+    "services.stories.s4.metric": "< 45 मिनट में तुरंत डिलीवरी",
     "services.stories.s4.quote": "टनल बोरिंग के दौरान रात में मेन केबल कटने पर सर्वज्ञ ने ४५ मिनट के भीतर ट्रक-माउंटेड जनरेटर और केबल्स पहुंचाकर हमारा लाखों का कंक्रीट बैच खराब होने से बचा लिया।",
     "services.stories.s4.author": "आनंद गायकवाड़",
     "services.stories.s4.role": "चीफ प्रोजेक्ट इंजीनियर, महाराष्ट्र इंफ्रा कॉर्प",
     "services.stories.s4.logo": "MAHA INFRA",
 
     // Story 5: Sula Heritage Valley Resort (Hospitality & Tourism)
-    "services.stories.s5.metric": "₹३.२ लाख की ईंधन बचत",
+    "services.stories.s5.metric": "₹3.2 लाख की डीज़ल बचत",
     "services.stories.s5.quote": "३ दिन के बड़े वाइन फेस्टिवल में सर्वज्ञ के कमिंस डीजी सेट्स ने २२% बेहतर माइलेज दिया, और उनके ऑन-साइट टेक्नीशियन ने बिना किसी रुकावट के पूरी फ्यूलिंग संभाली।",
     "services.stories.s5.author": "समीर शिंदे",
     "services.stories.s5.role": "जनरल मैनेजर, सुला हेरिटेज वैली",
@@ -879,9 +879,9 @@ export const hi: Record<string, string> = {
     "services.faq.q2": "क्या आप नासिक में इमरजेंसी सर्विस देते हैं?",
     "services.faq.a2":
       "जी हां, नासिक शहर में हम 60 मिनट के अंदर इमरजेंसी जनरेटर पहुंचाते हैं, और पूरे महाराष्ट्र में उसी दिन डिलीवरी की सुविधा है।",
-    "services.faq.q3": "क्या आपके जनरेटर पर्यावरण के अनुकूल और शांत हैं?",
+    "services.faq.q3": "क्या आपके जनरेटर कम प्रदूषण वाले और शांत हैं?",
     "services.faq.a3":
-      "हमारे सभी जनरेटर CPCB-II और CPCB-IV+ प्रमाणित हैं, जिनसे धुआं और प्रदूषण बहुत कम होता है, डीज़ल की बचत होती है और आवाज़ बिल्कुल न के बराबर होती है।",
+      "हमारे सभी जनरेटर CPCB-II और CPCB-IV+ सर्टिफाइड हैं, जिनसे धुआं और प्रदूषण बहुत कम होता है, डीज़ल की बचत होती है और आवाज़ बिल्कुल न के बराबर होती है।",
     "services.faq.q4": "क्या टर्नकी रेंटल सर्विस में सब कुछ शामिल होता है?",
     "services.faq.a4":
       "हमारे पैकेज में जनरेटर को साइट पर पहुंचाना, इंस्टॉलेशन, मजबूत केबलिंग, लोड टेस्टिंग, डीज़ल सप्लाई और देखरेख के लिए 24/7 ऑपरेटर शामिल होता है।",
@@ -922,7 +922,7 @@ export const hi: Record<string, string> = {
       "अपनी साइट, बिजली लोड और लोकेशन की जानकारी दें। हमारे सीनियर इंजीनियर 1–2 घंटे में आपकी ज़रूरत अनुसार सबसे सही कोटेशन भेजेंगे।",
     "contact.form.fullName": "पूरा नाम",
     "contact.form.namePlaceholder": "जैसे: राहुल शर्मा / फैक्ट्री मैनेजर",
-    "contact.form.contactMethod": "संपर्क का पसंदीदा माध्यम",
+    "contact.form.contactMethod": "आप कैसे बात करना चाहेंगे",
     "contact.form.method.phone": "सीधा फोन कॉल",
     "contact.form.method.whatsapp": "व्हाट्सएप मैसेज",
     "contact.form.method.email": "ईमेल",
@@ -944,7 +944,7 @@ export const hi: Record<string, string> = {
     "contact.form.app5": "इमरजेंसी बैकअप",
     "contact.form.notes": "काम से जुड़ी खास बातें (वैकल्पिक)",
     "contact.form.notesPlaceholder":
-      "अपेक्षित लोड, रोज़ाना कितने घंटे चलेगा, या साइट से जुड़ी कोई भी जानकारी लिखें...",
+      "अंदाज़न लोड, रोज़ाना कितने घंटे चलेगा, या साइट से जुड़ी कोई भी जानकारी लिखें...",
     "contact.form.submit": "जानकारी भेजें",
     "contact.form.successTitle": "आपकी जानकारी प्राप्त हुई",
     "contact.form.successDesc":
@@ -953,9 +953,9 @@ export const hi: Record<string, string> = {
 
     // Contact Page - Process Cards
     "contact.process.title": "आपकी सुविधा के लिए तय प्रक्रिया",
-    "contact.process.step1.title": "हम आपकी ज़रूरत की समीक्षा करेंगे",
+    "contact.process.step1.title": "हम आपकी ज़रूरत चेक करेंगे",
     "contact.process.step1.desc":
-      "हमारे सीनियर इंजीनियर 60 मिनट के भीतर आपकी साइट, लोड और जगह की समीक्षा करते हैं।",
+      "हमारे सीनियर इंजीनियर 60 मिनट के भीतर आपकी साइट, लोड और जगह को चेक करते हैं।",
     "contact.process.step2.title": "फोन पर बात या साइट का दौरा",
     "contact.process.step2.desc":
       "हम तुरंत आपसे फोन पर बात करते हैं या नासिक में साइट पर जाकर केबलिंग व सेफ्टी की जांच करते हैं।",
@@ -1068,7 +1068,7 @@ export const hi: Record<string, string> = {
     "cart.rec.item2_label": "शादी व बड़े समारोह",
     "cart.rec.item2_desc": "लॉन में शादी और बैंक्वेट हॉल के लिए आवाज़-रहित साइलेंट जनरेटर।",
     "cart.rec.item2_highlight": "इवेंट्स के लिए सबसे ज़्यादा मांग",
-    "cart.rec.item3_label": "इंडस्ट्रियल और भारी लोड",
+    "cart.rec.item3_label": "इंडस्ट्रियल और हेवी लोड",
     "cart.rec.item3_desc": "बड़ी फैक्ट्रियों और कंस्ट्रक्शन साइट्स के लिए भारी पावर।",
     "cart.rec.item3_highlight": "लगातार 24/7 पावर सप्लाई",
 
@@ -1148,7 +1148,7 @@ export const hi: Record<string, string> = {
     "bulk.modal.contact_phone": "मोबाइल नंबर",
     "bulk.modal.site_location": "डिलीवरी की जगह",
     "bulk.modal.gstin": "जीएसटी नंबर",
-    "bulk.modal.fleet_allocation": "आवंटित जनरेटर",
+    "bulk.modal.fleet_allocation": "चुने हुए जनरेटर",
     "bulk.modal.breakdown": "किराए का कुल हिसाब",
     "bulk.modal.total_est": "कुल अनुमानित किराया (जनरेटर + सर्विस)",
     "bulk.modal.advance_token": "बुकिंग एडवांस टोकन (20%)",
@@ -1274,8 +1274,8 @@ export const hi: Record<string, string> = {
     "payments.gateway.merchant_vpa": "सर्वज्ञ UPI आईडी",
     "payments.gateway.copy": "कॉपी करें",
     "payments.gateway.copied": "कॉपी हो गया",
-    "payments.gateway.cardholder": "कार्डधारक का नाम",
-    "payments.gateway.expires": "वैधता (महीना/साल)",
+    "payments.gateway.cardholder": "कार्ड पर नाम",
+    "payments.gateway.expires": "एक्सपायरी (महीना/साल)",
     "payments.gateway.card_number": "कार्ड नंबर",
     "payments.gateway.card_name": "कार्ड पर लिखा नाम",
     "payments.gateway.cvv": "CVV (पीछे के 3 अंक)",
@@ -1284,7 +1284,7 @@ export const hi: Record<string, string> = {
     "payments.receipt.title": "पेमेंट सफल रहा",
     "payments.receipt.booking_ref": "बुकिंग नंबर",
     "payments.receipt.txn_id": "ट्रांजेक्शन आईडी",
-    "payments.receipt.amount_paid": "भुगतान की गई राशि",
+    "payments.receipt.amount_paid": "पे की गई रकम",
     "payments.receipt.download_txt": "रसीद डाउनलोड करें (.txt)",
     "payments.receipt.view_fleet": "जनरेटर लिस्ट पर वापस जाएं",
 
@@ -1313,7 +1313,7 @@ export const hi: Record<string, string> = {
 
     // Legal & Policy Pages
     "legal.main_points": "मुख्य बिंदु",
-    "legal.related_docs": "संबंधित दस्तावेज़",
+    "legal.related_docs": "ज़रूरी डॉक्यूमेंट्स",
     "legal.contact_support": "कस्टमर सपोर्ट से संपर्क करें",
     "legal.privacy.title_start": "प्राइवेसी ",
     "legal.privacy.title_highlight": "पॉलिसी",
@@ -1329,7 +1329,7 @@ export const hi: Record<string, string> = {
     "newsletter.title1": "महत्वपूर्ण तकनीकी जानकारी ",
     "newsletter.title2": "सीधे फील्ड से।",
     "newsletter.desc": "जनरेटर क्षमता गणना, मेंटेनेंस चेकलिस्ट और बिजली प्रबंधन से जुड़ी जरूरी जानकारी सीधे हमारे नासिक इंजीनियरिंग डेस्क से प्राप्त करें।",
-    "newsletter.success": "सफलतापूर्वक सब्सक्राइब हुआ! आपको हमारी अगली तकनीकी गाइड आपके इनबॉक्स में प्राप्त होगी।",
+    "newsletter.success": "सब्सक्राइब हो गया! आपको हमारी अगली टेक्निकल गाइड ईमेल पर मिल जाएगी।",
     "newsletter.subscribe": "सब्सक्राइब करें",
     "newsletter.cancel": "रद्द करें",
     "newsletter.privacy": "हम आपकी गोपनीयता का सम्मान करते हैं। कभी भी अनसब्सक्राइब करें।",

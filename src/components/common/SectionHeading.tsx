@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   description?: string;
   align?: "center" | "left" | "right";
   className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
 }
 
 /**
@@ -25,6 +27,8 @@ export function SectionHeading({
   description,
   align = "center",
   className,
+  titleClassName,
+  descriptionClassName,
 }: SectionHeadingProps) {
   const displayEyebrow = eyebrow || label;
 
@@ -50,13 +54,23 @@ export function SectionHeading({
       )}
 
       {/* Main Section Heading */}
-      <h2 className="font-sans font-bold leading-[1.18] text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#1F1F1E] tracking-tight text-balance">
+      <h2
+        className={cn(
+          "font-sans font-bold leading-[1.18] text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#1F1F1E] tracking-tight text-balance",
+          titleClassName
+        )}
+      >
         {title}
       </h2>
 
       {/* Supporting Description (Concise & High-Signal) */}
       {description && (
-        <p className="text-sm sm:text-base lg:text-lg text-[#625D55] font-normal leading-relaxed max-w-2xl mt-1">
+        <p
+          className={cn(
+            "text-sm sm:text-base lg:text-lg text-[#625D55] font-normal leading-relaxed max-w-2xl mt-1",
+            descriptionClassName
+          )}
+        >
           {description}
         </p>
       )}

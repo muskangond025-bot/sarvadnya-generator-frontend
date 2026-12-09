@@ -180,17 +180,19 @@ export function ServicesWeOffer() {
       ref={trackRef}
       className="relative w-full h-[360vh] sm:h-[300vh] lg:h-[260vh] bg-[#FAF8F5] border-b border-[#E8E2D9]"
     >
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center pt-10 pb-6 sm:pt-0 sm:pb-0 px-4 sm:px-6 lg:px-10 xl:px-14 overflow-hidden z-10">
-        <div className="max-w-7xl mx-auto w-full flex flex-col gap-3.5 sm:gap-6 lg:gap-8 my-auto">
+      <div className="sticky top-0 min-h-screen lg:h-dvh w-full flex flex-col justify-center pt-16 pb-5 sm:pt-18 sm:pb-6 lg:pt-16 lg:pb-6 [@media(min-height:800px)]:lg:pt-10 [@media(min-height:800px)]:lg:pb-8 px-4 sm:px-6 lg:px-10 xl:px-14 overflow-x-clip z-10">
+        <div className="max-w-7xl mx-auto w-full flex flex-col gap-3 sm:gap-5 lg:gap-4 [@media(min-height:800px)]:lg:gap-8 my-auto">
           <SectionHeading
             title={
-              <span className="block lg:whitespace-nowrap">
+              <span className="block">
                 {t("services.title")}
               </span>
             }
             description={t("services.desc")}
             align="left"
-            className="mb-0 sm:mb-1 max-w-5xl"
+            className="mb-0 max-w-5xl gap-1.5 [@media(min-height:800px)]:gap-3.5"
+            titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-[2.5rem] [@media(min-height:800px)]:lg:text-5xl leading-[1.15]"
+            descriptionClassName="text-sm sm:text-base [@media(min-height:800px)]:lg:text-lg max-w-3xl mt-0 [@media(min-height:800px)]:mt-1 leading-snug [@media(min-height:800px)]:leading-relaxed"
           />
 
           <ServicesWeOfferClient
