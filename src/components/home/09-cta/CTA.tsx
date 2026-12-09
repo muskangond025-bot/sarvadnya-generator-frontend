@@ -30,21 +30,22 @@ export function CTA() {
       <SplashCursorBackground
         contained={true}
         rainbow={false}
-        colors={["#FEF08A", "#FDE68A", "#FDE047", "#FEF9C3", "#FEF3C7"]}
+        colors={["#FEFCE8", "#FEF9C3", "#FEF3C7", "#FEF08A", "#FFFBEB"]}
         colorSpeed={0.8}
-        intensity={0.85}
+        intensity={0.42}
         size={1.1}
-        force={1.1}
-        swirl={3.5}
-        trail={1.4}
+        force={1.0}
+        swirl={3.0}
+        trail={1.2}
         momentum={1}
-        shading={0.6}
-        glow={0.25}
+        shading={0.35}
+        glow={0.1}
         quality="high"
         clickSplash={true}
         intro={false}
         theme="light"
         zIndex={1}
+        className="opacity-65"
       />
 
       <CTAClient data={CTA_DATA} />

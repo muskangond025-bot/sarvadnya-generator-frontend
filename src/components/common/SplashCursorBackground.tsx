@@ -30,9 +30,9 @@ export function SplashCursorBackground(props: Partial<SplashCursorProps>) {
   return (
     <SplashCursorComponent
       rainbow={false}
-      colors={["#FEF08A", "#FDE68A", "#FDE047", "#FEF9C3", "#FEF3C7"]}
+      colors={["#FEFCE8", "#FEF9C3", "#FEF3C7", "#FEF08A", "#FFFBEB"]}
       colorSpeed={1}
-      intensity={0.85}
+      intensity={0.42}
       size={1.1}
       force={1}
       swirl={3}
