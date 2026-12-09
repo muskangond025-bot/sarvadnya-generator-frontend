@@ -51,6 +51,7 @@ for (const [key, enVal] of Object.entries(TRANSLATIONS.en)) {
 
 function translateAnyString(raw: string, lang: Language): string | null {
   if (lang === "en") return null;
+  if (/[\u0900-\u097F]/.test(raw)) return null;
 
   const match = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
   if (!match) return null;
@@ -89,8 +90,11 @@ function walkAndTranslate(root: Node, lang: Language) {
           if (parent.closest?.('[data-no-translate="true"]')) {
             return NodeFilter.FILTER_REJECT;
           }
+          if ((node as any).__domTranslated) {
+            return NodeFilter.FILTER_ACCEPT;
+          }
           const text = node.nodeValue || "";
-          if (!text.trim() || !/[a-zA-Z]/.test(text)) {
+          if (!text.trim() || !/[a-zA-Z]/.test(text) || /[\u0900-\u097F]/.test(text)) {
             return NodeFilter.FILTER_SKIP;
           }
           return NodeFilter.FILTER_ACCEPT;
@@ -115,20 +119,27 @@ function walkAndTranslate(root: Node, lang: Language) {
   }
 
   for (const textNode of textNodes) {
-    const original = (textNode as any).__origText ?? textNode.nodeValue ?? "";
-    if (!(textNode as any).__origText) {
-      (textNode as any).__origText = original;
-    }
+    const wasDomTranslated = Boolean((textNode as any).__domTranslated);
 
     if (lang === "en") {
-      if (textNode.nodeValue !== original) {
-        textNode.nodeValue = original;
+      if (wasDomTranslated && typeof (textNode as any).__origText === "string") {
+        const original = (textNode as any).__origText;
+        if (textNode.nodeValue !== original) {
+          textNode.nodeValue = original;
+        }
+        (textNode as any).__domTranslated = false;
       }
       continue;
     }
 
+    const original = wasDomTranslated
+      ? ((textNode as any).__origText ?? textNode.nodeValue ?? "")
+      : (textNode.nodeValue ?? "");
+
     const translated = translateAnyString(original, lang);
     if (translated && textNode.nodeValue !== translated) {
+      (textNode as any).__origText = original;
+      (textNode as any).__domTranslated = true;
       textNode.nodeValue = translated;
     }
   }
@@ -139,20 +150,25 @@ function walkAndTranslate(root: Node, lang: Language) {
       if (!val) continue;
 
       const prop = `__orig_${attr}`;
-      const original = (el as any)[prop] ?? val;
-      if (!(el as any)[prop]) {
-        (el as any)[prop] = original;
-      }
+      const flagProp = `__domTranslated_${attr}`;
+      const wasDomTranslated = Boolean((el as any)[flagProp]);
 
       if (lang === "en") {
-        if (el.getAttribute(attr) !== original) {
-          el.setAttribute(attr, original);
+        if (wasDomTranslated && typeof (el as any)[prop] === "string") {
+          const original = (el as any)[prop];
+          if (el.getAttribute(attr) !== original) {
+            el.setAttribute(attr, original);
+          }
+          (el as any)[flagProp] = false;
         }
         continue;
       }
 
+      const original = wasDomTranslated ? ((el as any)[prop] ?? val) : val;
       const translated = translateAnyString(original, lang);
       if (translated && el.getAttribute(attr) !== translated) {
+        (el as any)[prop] = original;
+        (el as any)[flagProp] = true;
         el.setAttribute(attr, translated);
       }
     }
@@ -207,12 +223,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
             const node = m.target as Text;
             const parent = node.parentElement;
             if (parent && !parent.closest?.('[data-no-translate="true"]')) {
-              const original = (node as any).__origText;
-              if (original && node.nodeValue === original) {
-                const translated = translateAnyString(original, language);
-                if (translated && node.nodeValue !== translated) {
-                  node.nodeValue = translated;
-                }
+              const val = node.nodeValue || "";
+              const translated = translateAnyString(val, language);
+              if (translated && node.nodeValue !== translated) {
+                (node as any).__origText = val;
+                (node as any).__domTranslated = true;
+                node.nodeValue = translated;
               }
             }
           }
