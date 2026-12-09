@@ -38,7 +38,7 @@ export function CTAClient({ data }: CTAClientProps) {
       {/* Soft Ambient Volumetric Light Yellow Illumination */}
       <div 
         aria-hidden="true" 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[650px] h-[300px] sm:h-[400px] bg-[#FEF9C3]/25 blur-[130px] rounded-full pointer-events-none z-0" 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] sm:w-[650px] h-[300px] sm:h-[400px] bg-[#FEF08A]/35 blur-[130px] rounded-full pointer-events-none z-0" 
       />
 
       {/* 
