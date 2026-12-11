@@ -158,13 +158,13 @@ export function Hero() {
           );
         })}
 
-        {/* Scene 1: Power-cut blackout flicker effect */}
+        {/* Scene 1: Brief blackout flicker transition only, settling to 0 so image stays clear */}
         <AnimatePresence>
           {activeScene.id === "problem" && (
             <motion.div
               key="blackout-flicker"
-              initial={{ opacity: 0.78 }}
-              animate={{ opacity: [0.78, 0.2, 0.62, 0.1] }}
+              initial={{ opacity: 0.72 }}
+              animate={{ opacity: [0.72, 0.15, 0.5, 0] }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.85, ease: "easeOut" }}
               className="absolute inset-0 z-10 bg-black pointer-events-none"
@@ -192,44 +192,6 @@ export function Hero() {
             </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Scene 3: Bright warm golden light-restored glow when generator turns on */}
-        <AnimatePresence>
-          {activeScene.id === "solution" && (
-            <motion.div
-              key="power-restore-flash"
-              initial={{ opacity: 0.9 }}
-              animate={{ opacity: [0.9, 0.35, 0.14] }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 1.1, ease: "easeOut" }}
-              className="absolute inset-0 z-10 bg-gradient-to-tr from-[#FF7A00]/35 via-[#FFE59E]/45 to-transparent pointer-events-none"
-            />
-          )}
-        </AnimatePresence>
-
-        {/* Scene 4: Warm celebratory golden aura */}
-        <AnimatePresence>
-          {activeScene.id === "trust" && (
-            <motion.div
-              key="trust-golden-glow"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.25 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.7 }}
-              className="absolute inset-0 z-10 bg-radial from-[#FFD27D]/30 via-transparent to-transparent pointer-events-none"
-            />
-          )}
-        </AnimatePresence>
-
-        {/* Cinematic Gradient Scrims keeping text crisp while subjects stay bright */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-20 bg-gradient-to-r from-black/82 via-black/42 to-black/10 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-black/20 to-black/35 pointer-events-none"
-        />
       </div>
 
       {/* ========================================================================
@@ -246,11 +208,11 @@ export function Hero() {
             className="flex flex-col items-start w-full"
           >
             {/* Monumental Story Headline with Devanagari-Safe Headroom */}
-            <h1 className="font-sans font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[62px] tracking-tight leading-[1.22] sm:leading-[1.18] text-white pt-1 pb-1 drop-shadow-[0_3px_16px_rgba(0,0,0,0.95)] max-w-full">
+            <h1 className="font-sans font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-[54px] xl:text-[62px] tracking-tight leading-[1.22] sm:leading-[1.18] text-white pt-1 pb-1 [text-shadow:0_2px_10px_rgba(0,0,0,0.95),0_4px_24px_rgba(0,0,0,0.85)] max-w-full">
               <span className="block text-white">
                 {t(activeScene.title1Key, activeScene.title1Fallback)}
               </span>
-              <span className="block text-[#FF5500] mt-0.5 drop-shadow-[0_3px_16px_rgba(0,0,0,0.95)]">
+              <span className="block text-[#FF5500] mt-0.5 [text-shadow:0_2px_10px_rgba(0,0,0,0.95),0_4px_24px_rgba(0,0,0,0.85)]">
                 {t(activeScene.title2Key, activeScene.title2Fallback)}
               </span>
             </h1>
@@ -259,7 +221,7 @@ export function Hero() {
             <div className="w-16 h-0.5 bg-[#FF5500] mt-2 mb-2 shadow-[0_0_12px_rgba(255,85,0,0.65)]" />
 
             {/* Concise Scene Description */}
-            <p className="text-xs sm:text-sm lg:text-base text-white/95 leading-relaxed font-sans font-medium max-w-lg drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] min-h-[3.25rem] sm:min-h-[3rem]">
+            <p className="text-xs sm:text-sm lg:text-base text-white leading-relaxed font-sans font-medium max-w-lg [text-shadow:0_2px_8px_rgba(0,0,0,0.98),0_4px_18px_rgba(0,0,0,0.9)] min-h-[3.25rem] sm:min-h-[3rem]">
               {t(activeScene.descKey, activeScene.descFallback)}
             </p>
           </motion.div>
@@ -272,7 +234,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.3 }}
-                className="lg:hidden mt-2.5 w-full max-w-md rounded-xl bg-white/95 backdrop-blur-md border border-[#E8E2D9] px-3.5 py-2.5 shadow-lg text-[#1F1F1E]"
+                className="lg:hidden mt-2.5 w-full max-w-md rounded-xl bg-white border border-[#E8E2D9] px-3.5 py-2.5 shadow-lg text-[#1F1F1E]"
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <div className="flex items-center gap-0.5 text-[#FF5500]">
@@ -306,7 +268,7 @@ export function Hero() {
 
             <a
               href="tel:+916262629944"
-              className="group inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 backdrop-blur-md border border-white/30 hover:border-white/55 shadow-md active:scale-[0.98]"
+              className="group inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-[#111315]/75 hover:bg-[#111315]/90 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 border border-white/35 hover:border-white/60 shadow-md active:scale-[0.98]"
             >
               <span className="relative flex size-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -362,7 +324,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:flex flex-col max-w-xs rounded-2xl bg-white/95 backdrop-blur-md border border-[#E8E2D9] p-5 shadow-2xl text-[#1F1F1E]"
+              className="hidden lg:flex flex-col max-w-xs rounded-2xl bg-white border border-[#E8E2D9] p-5 shadow-2xl text-[#1F1F1E]"
             >
               <div className="flex items-center justify-between gap-3 mb-2.5">
                 <div className="flex items-center gap-1 text-[#FF5500]">

@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValueEvent } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -222,16 +222,187 @@ function GeneratorTruckVehicle() {
  * - Alternating layout: Year with horizontal connector line on one side directly touching the center node dot,
  *   Chapter and authentic story on the opposite side.
  */
+const buildWavyRoadPath = (width: number, amplitude: number, knotYs: number[]) => {
+  const centerX = width / 2;
+  const safeKnots = knotYs.length >= 2 ? knotYs : [0, 340, 680, 1020, 1360];
+  let d = `M ${centerX.toFixed(1)} ${safeKnots[0].toFixed(1)}`;
+  const handleOffset = (4 / 3) * amplitude;
+  const yFactor = 0.4244;
+
+  for (let i = 0; i < safeKnots.length - 1; i++) {
+    const y0 = safeKnots[i];
+    const y1 = safeKnots[i + 1];
+    const dy = y1 - y0;
+    const sign = i % 2 === 0 ? 1 : -1;
+    const ctrlX = centerX + sign * handleOffset;
+    const cy1 = y0 + dy * yFactor;
+    const cy2 = y1 - dy * yFactor;
+    d += ` C ${ctrlX.toFixed(1)} ${cy1.toFixed(1)}, ${ctrlX.toFixed(1)} ${cy2.toFixed(1)}, ${centerX.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+
+  return d;
+};
+
+interface RealisticWavyRoadSvgProps {
+  idPrefix: string;
+  width: number;
+  height: number;
+  roadPath: string;
+  pathRef: React.RefObject<SVGPathElement | null>;
+  smoothProgress: ReturnType<typeof useSpring>;
+  variant: "desktop" | "mobile";
+}
+
+function RealisticWavyRoadSvg({
+  idPrefix,
+  width,
+  height,
+  roadPath,
+  pathRef,
+  smoothProgress,
+  variant,
+}: RealisticWavyRoadSvgProps) {
+  const isDesktop = variant === "desktop";
+  const shadowW = isDesktop ? 72 : 42;
+  const shoulderW = isDesktop ? 66 : 38;
+  const bevelW = isDesktop ? 58 : 33;
+  const edgeLineW = isDesktop ? 52 : 29;
+  const asphaltW = isDesktop ? 47 : 25;
+  const crownW = isDesktop ? 24 : 13;
+  const dashArray = isDesktop ? "14 14" : "9 9";
+  const dashW = isDesktop ? 2.5 : 1.8;
+  const glowW = isDesktop ? 18 : 10;
+  const traceW = isDesktop ? 3.5 : 2.5;
+  const patternId = `tl-asphalt-${idPrefix}`;
+
+  return (
+    <svg
+      width="100%"
+      height="100%"
+      viewBox={`0 0 ${width} ${height}`}
+      className="overflow-visible"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern
+          id={patternId}
+          width="36"
+          height="36"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="5" cy="7" r="0.9" fill="#17181B" fillOpacity="0.45" />
+          <circle cx="18" cy="4" r="0.7" fill="#464950" fillOpacity="0.35" />
+          <circle cx="29" cy="12" r="1.0" fill="#151618" fillOpacity="0.4" />
+          <circle cx="11" cy="20" r="0.8" fill="#42454C" fillOpacity="0.3" />
+          <circle cx="24" cy="24" r="0.7" fill="#161719" fillOpacity="0.45" />
+          <circle cx="33" cy="30" r="0.9" fill="#484B52" fillOpacity="0.3" />
+          <circle cx="7" cy="31" r="0.8" fill="#17181B" fillOpacity="0.4" />
+        </pattern>
+      </defs>
+
+      {/* Soft Ground Elevation Shadow */}
+      <path
+        d={roadPath}
+        transform="translate(0 3)"
+        fill="none"
+        stroke="rgba(17, 19, 21, 0.14)"
+        strokeWidth={shadowW}
+        strokeLinecap="round"
+      />
+      {/* Gravel / Concrete Embankment Shoulder */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke="#D4CCC0"
+        strokeWidth={shoulderW}
+        strokeLinecap="round"
+      />
+      {/* Outer Curb Bevel Edge */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke="#18191C"
+        strokeWidth={bevelW}
+        strokeLinecap="round"
+      />
+      {/* Crisp Painted White Highway Edge Borders */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke="#F4F0E8"
+        strokeOpacity={0.92}
+        strokeWidth={edgeLineW}
+        strokeLinecap="round"
+      />
+      {/* Dark Tarmac Roadbed */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke="#27292D"
+        strokeWidth={asphaltW}
+        strokeLinecap="round"
+      />
+      {/* Fine Asphalt Aggregate Grain */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke={`url(#${patternId})`}
+        strokeWidth={asphaltW}
+        strokeLinecap="round"
+      />
+      {/* Subtle Crowned Center Asphalt Sheen */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke="#33363C"
+        strokeOpacity={0.6}
+        strokeWidth={crownW}
+        strokeLinecap="round"
+      />
+      {/* Realistic Dashed Highway Center Divider */}
+      <path
+        d={roadPath}
+        fill="none"
+        stroke="#F59E0B"
+        strokeOpacity={0.82}
+        strokeWidth={dashW}
+        strokeDasharray={dashArray}
+        strokeLinecap="butt"
+      />
+      {/* Driven Route Warm Illumination Glow */}
+      <motion.path
+        d={roadPath}
+        fill="none"
+        stroke="#FF5500"
+        strokeOpacity={0.22}
+        strokeWidth={glowW}
+        strokeLinecap="round"
+        style={{ pathLength: smoothProgress }}
+      />
+      {/* Active Driven Route Center Trace + Vehicle Tracking Path */}
+      <motion.path
+        ref={pathRef}
+        d={roadPath}
+        fill="none"
+        stroke="#FF5500"
+        strokeWidth={traceW}
+        strokeLinecap="round"
+        style={{ pathLength: smoothProgress }}
+      />
+    </svg>
+  );
+}
+
 export function TimelineClient({ items }: TimelineClientProps) {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isScrollingUp, setIsScrollingUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Framer Motion scroll tracking
+  // Framer Motion scroll tracking stretched gently over wider scroll distance
   const { scrollY, scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 45%", "end 70%"],
+    offset: ["start 75%", "end 25%"],
   });
 
   // Real-time scroll direction detection without jitter
@@ -247,16 +418,143 @@ export function TimelineClient({ items }: TimelineClientProps) {
     });
   }, [scrollY]);
 
-  // Smooth vehicular spring physics
+  // Heavy, relaxed truck inertia so the vehicle drives slowly and smoothly
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 24,
-    restDelta: 0.001,
+    stiffness: 18,
+    damping: 20,
+    mass: 1.8,
+    restDelta: 0.0004,
   });
 
-  // Calculate truck vertical travel position along the track
-  const vehicleTop = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
-  const activeLineHeight = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
+  const desktopTrackRef = useRef<HTMLDivElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const desktopPathRef = useRef<SVGPathElement>(null);
+  const mobilePathRef = useRef<SVGPathElement>(null);
+  const desktopVehicleRef = useRef<HTMLDivElement>(null);
+  const desktopSteerRef = useRef<HTMLDivElement>(null);
+  const mobileVehicleRef = useRef<HTMLDivElement>(null);
+  const mobileSteerRef = useRef<HTMLDivElement>(null);
+
+  const [desktopRoad, setDesktopRoad] = useState({
+    width: 160,
+    height: 1600,
+    knots: [20, 410, 800, 1190, 1560],
+  });
+  const [mobileRoad, setMobileRoad] = useState({
+    width: 64,
+    height: 1250,
+    knots: [20, 320, 620, 920, 1210],
+  });
+
+  const desktopRoadPath = buildWavyRoadPath(desktopRoad.width, 26, desktopRoad.knots);
+  const mobileRoadPath = buildWavyRoadPath(mobileRoad.width, 9, mobileRoad.knots);
+
+  const syncVehicleToRoad = (progress: number) => {
+    const clamped = Math.max(0, Math.min(1, progress));
+
+    const updateOne = (
+      pathEl: SVGPathElement | null,
+      vehicleEl: HTMLDivElement | null,
+      steerEl: HTMLDivElement | null,
+      extraScale = 1
+    ) => {
+      if (!pathEl || !vehicleEl || !steerEl) return;
+      const totalLen = pathEl.getTotalLength();
+      if (!totalLen || totalLen <= 0) return;
+
+      const dist = clamped * totalLen;
+      const pt = pathEl.getPointAtLength(dist);
+      const delta = Math.min(10, totalLen * 0.02);
+      const p1 = pathEl.getPointAtLength(Math.max(0, dist - delta));
+      const p2 = pathEl.getPointAtLength(Math.min(totalLen, dist + delta));
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const angleDeg =
+        dx === 0 && dy === 0 ? 0 : Math.atan2(-dx, dy) * (180 / Math.PI);
+
+      vehicleEl.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${extraScale})`;
+      steerEl.style.transform = `rotate(${angleDeg.toFixed(2)}deg)`;
+    };
+
+    updateOne(desktopPathRef.current, desktopVehicleRef.current, desktopSteerRef.current, 1);
+    updateOne(mobilePathRef.current, mobileVehicleRef.current, mobileSteerRef.current, 0.68);
+  };
+
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
+    syncVehicleToRoad(latest);
+  });
+
+  useEffect(() => {
+    const measureRoads = () => {
+      if (desktopTrackRef.current && containerRef.current) {
+        const trackRect = desktopTrackRef.current.getBoundingClientRect();
+        if (trackRect.height > 0 && trackRect.width > 0) {
+          const dots = Array.from(
+            containerRef.current.querySelectorAll<HTMLElement>('[data-timeline-dot="desktop"]')
+          );
+          const knots = dots
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              return r.top + r.height / 2 - trackRect.top;
+            })
+            .filter((y) => Number.isFinite(y));
+
+          if (knots.length >= 2) {
+            setDesktopRoad({
+              width: Math.round(trackRect.width),
+              height: Math.round(trackRect.height),
+              knots,
+            });
+          }
+        }
+      }
+
+      if (mobileTrackRef.current && containerRef.current) {
+        const trackRect = mobileTrackRef.current.getBoundingClientRect();
+        if (trackRect.height > 0 && trackRect.width > 0) {
+          const dots = Array.from(
+            containerRef.current.querySelectorAll<HTMLElement>('[data-timeline-dot="mobile"]')
+          );
+          const knots = dots
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              return r.top + r.height / 2 - trackRect.top;
+            })
+            .filter((y) => Number.isFinite(y));
+
+          if (knots.length >= 2) {
+            setMobileRoad({
+              width: Math.round(trackRect.width),
+              height: Math.round(trackRect.height),
+              knots,
+            });
+          }
+        }
+      }
+    };
+
+    measureRoads();
+    const ro = new ResizeObserver(() => {
+      measureRoads();
+      requestAnimationFrame(() => syncVehicleToRoad(smoothProgress.get()));
+    });
+    if (containerRef.current) {
+      ro.observe(containerRef.current);
+    }
+    window.addEventListener("resize", measureRoads);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measureRoads);
+    };
+  }, [items.length, t, smoothProgress]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      syncVehicleToRoad(smoothProgress.get());
+    });
+    return () => cancelAnimationFrame(id);
+  }, [desktopRoad, mobileRoad, smoothProgress]);
 
   // Sync active milestone index directly with the truck's position along the track
   useMotionValueEvent(smoothProgress, "change", (latest) => {
@@ -284,48 +582,48 @@ export function TimelineClient({ items }: TimelineClientProps) {
       </div>
 
       {/* Main Roadmap Timeline Container */}
-      <div ref={containerRef} className="max-w-5xl mx-auto relative min-h-[1100px] sm:min-h-[1350px]">
+      <div ref={containerRef} className="max-w-5xl mx-auto relative min-h-[1250px] sm:min-h-[1600px]">
         
         {/* ======================================================== */}
-        {/* DESKTOP ROAD TRACK (Centered at left-1/2) */}
+        {/* DESKTOP WAVY ROAD TRACK (Centered at left-1/2) */}
         {/* ======================================================== */}
-        <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-8 w-[3px] z-0">
-          {/* Dashed Road Ahead */}
-          <div 
-            className="absolute inset-0 w-full"
-            style={{
-              backgroundImage: "linear-gradient(to bottom, #A8A29E 60%, transparent 40%)",
-              backgroundSize: "3px 14px",
-              backgroundRepeat: "repeat-y",
-            }}
-          />
-
-          {/* Driven Solid Road (#FF5500) */}
-          <motion.div
-            style={{ height: activeLineHeight }}
-            className="absolute top-0 left-0 w-full bg-[#FF5500] origin-top"
+        <div
+          ref={desktopTrackRef}
+          className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[160px] z-0 pointer-events-none"
+        >
+          <RealisticWavyRoadSvg
+            idPrefix="desktop"
+            width={desktopRoad.width}
+            height={desktopRoad.height}
+            roadPath={desktopRoadPath}
+            pathRef={desktopPathRef}
+            smoothProgress={smoothProgress}
+            variant="desktop"
           />
         </div>
 
         {/* DESKTOP VEHICLE LAYER (z-30: renders above milestone dots at z-20) */}
-        <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-8 w-[3px] z-30 pointer-events-none">
-          {/* Generator Truck Driving Vertically with Dynamic 180° Turn + Milestone Image Projection */}
-          <motion.div
-            style={{ top: vehicleTop }}
-            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none"
+        <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[160px] z-30 pointer-events-none">
+          {/* Generator Truck Driving Along the Wavy Curve + Upright Milestone Card */}
+          <div
+            ref={desktopVehicleRef}
+            style={{ top: 0, left: 0 }}
+            className="absolute z-30 pointer-events-none will-change-transform"
           >
-            <motion.div
-              animate={{ rotate: isScrollingUp ? 180 : 0 }}
-              transition={{
-                type: "spring",
-                stiffness: 170,
-                damping: 18,
-                mass: 0.8,
-              }}
-              style={{ transformOrigin: "50% 50%" }}
-            >
-              <GeneratorTruckVehicle />
-            </motion.div>
+            <div ref={desktopSteerRef} className="will-change-transform">
+              <motion.div
+                animate={{ rotate: isScrollingUp ? 180 : 0 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 110,
+                  damping: 20,
+                  mass: 1.1,
+                }}
+                style={{ transformOrigin: "50% 50%" }}
+              >
+                <GeneratorTruckVehicle />
+              </motion.div>
+            </div>
 
             {/* Square Milestone Visual Card synced to truck headlight & active chapter */}
             {activeItem?.image && (
@@ -365,52 +663,55 @@ export function TimelineClient({ items }: TimelineClientProps) {
                 </AnimatePresence>
               </motion.div>
             )}
-          </motion.div>
+          </div>
         </div>
 
         {/* ======================================================== */}
-        {/* MOBILE ROAD TRACK (Left-aligned at left-6) */}
+        {/* MOBILE WAVY ROAD TRACK (Left-aligned at left-7) */}
         {/* ======================================================== */}
-        <div className="md:hidden absolute left-6 top-6 bottom-8 w-[3px] z-0">
-          <div 
-            className="absolute inset-0 w-full"
-            style={{
-              backgroundImage: "linear-gradient(to bottom, #A8A29E 60%, transparent 40%)",
-              backgroundSize: "3px 12px",
-              backgroundRepeat: "repeat-y",
-            }}
-          />
-          <motion.div
-            style={{ height: activeLineHeight }}
-            className="absolute top-0 left-0 w-full bg-[#FF5500] origin-top"
+        <div
+          ref={mobileTrackRef}
+          className="md:hidden absolute left-7 -translate-x-1/2 top-0 bottom-0 w-[64px] z-0 pointer-events-none"
+        >
+          <RealisticWavyRoadSvg
+            idPrefix="mobile"
+            width={mobileRoad.width}
+            height={mobileRoad.height}
+            roadPath={mobileRoadPath}
+            pathRef={mobilePathRef}
+            smoothProgress={smoothProgress}
+            variant="mobile"
           />
         </div>
 
         {/* MOBILE VEHICLE LAYER (z-30: renders above mobile dots) */}
-        <div className="md:hidden absolute left-6 top-6 bottom-8 w-[3px] z-30 pointer-events-none">
-          <motion.div
-            style={{ top: vehicleTop }}
-            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 scale-[0.85]"
+        <div className="md:hidden absolute left-7 -translate-x-1/2 top-0 bottom-0 w-[64px] z-30 pointer-events-none">
+          <div
+            ref={mobileVehicleRef}
+            style={{ top: 0, left: 0 }}
+            className="absolute z-30 pointer-events-none will-change-transform"
           >
-            <motion.div
-              animate={{ rotate: isScrollingUp ? 180 : 0 }}
-              transition={{
-                type: "spring",
-                stiffness: 170,
-                damping: 18,
-                mass: 0.8,
-              }}
-              style={{ transformOrigin: "50% 50%" }}
-            >
-              <GeneratorTruckVehicle />
-            </motion.div>
-          </motion.div>
+            <div ref={mobileSteerRef} className="will-change-transform">
+              <motion.div
+                animate={{ rotate: isScrollingUp ? 180 : 0 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 110,
+                  damping: 20,
+                  mass: 1.1,
+                }}
+                style={{ transformOrigin: "50% 50%" }}
+              >
+                <GeneratorTruckVehicle />
+              </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* ======================================================== */}
         {/* TIMELINE MILESTONE NODES (Alternating layout from reference) */}
         {/* ======================================================== */}
-        <div className="flex flex-col gap-24 sm:gap-32 lg:gap-36 relative z-10 pt-4 pb-12">
+        <div className="flex flex-col gap-32 sm:gap-44 lg:gap-52 relative z-10 pt-4 pb-12">
           {items.map((item, index) => {
             const isLeft = index % 2 === 0;
             const chapter = t(`about.timeline.item${index + 1}Chapter`, item.chapter || `Chapter ${index + 1}`);
@@ -422,7 +723,7 @@ export function TimelineClient({ items }: TimelineClientProps) {
                 key={item.id}
                 className={cn(
                   "relative flex flex-col md:flex-row items-start w-full",
-                  "pl-16 md:pl-0"
+                  "pl-20 md:pl-0"
                 )}
               >
                 {/* ------------------------------------------ */}
@@ -432,17 +733,16 @@ export function TimelineClient({ items }: TimelineClientProps) {
                 {/* Left Side (50% width) */}
                 <div className="hidden md:flex w-1/2 items-start justify-end text-right">
                   {isLeft ? (
-                    /* Left is YEAR + Connector Line touching center */
+                    /* Left is YEAR + Connector Line ending at road curb */
                     <div className="flex items-center justify-end w-full">
                       <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight hover:text-[#FF5500] transition-colors leading-none">
                         {item.year}
                       </span>
-                      {/* Horizontal Connector Line ending right at the center dot */}
-                      <div className="w-16 sm:w-24 lg:w-28 h-[2px] bg-[#A8A29E] ml-4 sm:ml-6" />
+                      <div className="w-12 sm:w-16 lg:w-20 h-[2px] bg-[#A8A29E] ml-4 sm:ml-6 mr-9 lg:mr-11" />
                     </div>
                   ) : (
                     /* Left is CHAPTER + Authentic Story */
-                    <div className="flex flex-col items-end pr-16 lg:pr-20 max-w-md ml-auto">
+                    <div className="flex flex-col items-end pr-20 lg:pr-24 max-w-md ml-auto">
                       <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#FF5500] leading-tight">
                         {chapter}
                       </h3>
@@ -456,16 +756,19 @@ export function TimelineClient({ items }: TimelineClientProps) {
                   )}
                 </div>
 
-                {/* Center Node Circle Dot (on the road line) */}
-                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-2 z-20 items-center justify-center">
-                  <div className="w-3.5 h-3.5 rounded-full bg-[#FF5500] ring-4 ring-[#FAF8F5] shadow-xs" />
+                {/* Center Node Circle Dot (on the wavy road line) */}
+                <div
+                  data-timeline-dot="desktop"
+                  className="hidden md:flex absolute left-1/2 -translate-x-1/2 top-2 z-20 items-center justify-center"
+                >
+                  <div className="w-4 h-4 rounded-full bg-[#FF5500] ring-[3px] ring-[#FAF8F5] shadow-md" />
                 </div>
 
                 {/* Right Side (50% width) */}
                 <div className="hidden md:flex w-1/2 items-start justify-start text-left">
                   {isLeft ? (
                     /* Right is CHAPTER + Authentic Story */
-                    <div className="flex flex-col items-start pl-16 lg:pl-20 max-w-md">
+                    <div className="flex flex-col items-start pl-20 lg:pl-24 max-w-md">
                       <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-[#FF5500] leading-tight">
                         {chapter}
                       </h3>
@@ -479,8 +782,7 @@ export function TimelineClient({ items }: TimelineClientProps) {
                   ) : (
                     /* Right is Connector Line + YEAR */
                     <div className="flex items-center justify-start w-full">
-                      {/* Horizontal Connector Line starting right at the center dot */}
-                      <div className="w-16 sm:w-24 lg:w-28 h-[2px] bg-[#A8A29E] mr-4 sm:mr-6" />
+                      <div className="w-12 sm:w-16 lg:w-20 h-[2px] bg-[#A8A29E] ml-9 lg:ml-11 mr-4 sm:mr-6" />
                       <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111315] font-['Poppins',sans-serif] tracking-tight hover:text-[#FF5500] transition-colors leading-none">
                         {item.year}
                       </span>
@@ -493,7 +795,10 @@ export function TimelineClient({ items }: TimelineClientProps) {
                 {/* ------------------------------------------ */}
                 <div className="md:hidden flex flex-col items-start text-left">
                   {/* Mobile Node Dot */}
-                  <div className="absolute left-6 -translate-x-1/2 top-1.5 z-20">
+                  <div
+                    data-timeline-dot="mobile"
+                    className="absolute left-7 -translate-x-1/2 top-1.5 z-20"
+                  >
                     <div className="w-3.5 h-3.5 rounded-full bg-[#FF5500] ring-3 ring-[#FAF8F5]" />
                   </div>
 
