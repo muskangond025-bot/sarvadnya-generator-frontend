@@ -759,9 +759,17 @@ export const mr: Record<string, string> = {
 
 
     // Blog Page
+    "blog.hero.kicker": "पॉवर इनसाइट्स · लग्न व इंडस्ट्रियल मार्गदर्शन",
     "blog.hero.title": "लग्नसोहळ्यासाठी योग्य जनरेटर कसा निवडावा याची संपूर्ण माहिती",
     "blog.hero.excerpt": "आपल्या खास दिवसाचा आनंद वीज गेल्यामुळे फिका पडू देऊ नका. किती kVA क्षमतेची गरज लागेल, आवाजावर नियंत्रण कसे ठेवावे आणि अखंड लग्नसोहळा कसा पार पाडावा ते समजून घ्या.",
     "blog.hero.cta": "संपूर्ण माहिती वाचा",
+    "blog.hero.scrollCue": "स्क्रोल करा",
+    "blog.hero.leftHook": "प्रकाश फक्त दिव्यातून येत नाही.",
+    "blog.hero.leftDesc": "प्रत्येक उजळलेल्या मंडपामागे, साउंड सिस्टीममागे आणि कारखान्यामागे अखंड साथ देणारा योग्य सायलेंट जनरेटर असतो.",
+    "blog.hero.stat1Value": "< 75 dBA",
+    "blog.hero.stat1Desc": "CPCB-II साउंडप्रूफ रचनेमुळे लग्नातील संगीत आणि वातावरणात कोणताही व्यत्यय येत नाही.",
+    "blog.hero.stat2Value": "5 – 250 kVA",
+    "blog.hero.stat2Desc": "छोट्या कार्यक्रमापासून मोठ्या इंडस्ट्रियल लोडपर्यंत अचूक kVA मोजमाप आमच्या ब्लॉगमध्ये वाचा.",
     "blog.categories.all": "सर्व लेख",
     "blog.categories.guides": "मार्गदर्शक",
     "blog.categories.maintenance": "देखभाल आणि सर्व्हिसिंग",
@@ -819,7 +827,17 @@ export const mr: Record<string, string> = {
 
 
     // Contact Page
+    "contact.hero.kicker": "२४/७ इमर्जन्सी डेस्क · नाशिक व महाराष्ट्र",
     "contact.hero.subtitle": "नाशिकमध्ये ६० मिनिटांत जनरेटर डिलिव्हरी, लग्नसोहळ्यांसाठी सायलेंट डीजी सेट आणि कारखान्यांसाठी आमच्या वरिष्ठ इंजिनिअर्सशी थेट संपर्क साधा.",
+    "contact.hero.ctaCall": "थेट कॉल करा",
+    "contact.hero.ctaForm": "तपशील भरा",
+    "contact.hero.scrollCue": "स्क्रोल करा",
+    "contact.hero.beat1Title": "६० मिनिटांत तात्काळ सेवा",
+    "contact.hero.beat1Desc": "लग्नाच्या मंडपापासून कारखान्याच्या इमर्जन्सीपर्यंत — एका कॉलवर आमचा ताफा त्वरित रवाना होतो.",
+    "contact.hero.beat2Title": "तज्ज्ञ इंजिनिअर्सशी थेट संवाद",
+    "contact.hero.beat2Desc": "अचूक kVA मोजमाप आणि इंधन नियोजनासाठी थेट तन्मय आव्हाड व गोपाळ आव्हाड यांच्याशी बोला.",
+    "contact.hero.beat3Title": "संवाद सुरू करा",
+    "contact.hero.beat3Desc": "आमच्या २४/७ हेल्पलाइनवर थेट कॉल करा किंवा खाली तुमची पॉवर रिक्वायरमेंट नोंदवा.",
     "contact.channel.phone.badge": "फोन संपर्क",
     "contact.channel.phone.role1": "तन्मय आव्हाड (सर्व्हिस हेड)",
     "contact.channel.phone.role2": "गोपाळ आव्हाड (तांत्रिक ऑपरेशन्स)",

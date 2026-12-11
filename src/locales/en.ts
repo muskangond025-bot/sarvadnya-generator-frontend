@@ -706,10 +706,19 @@ export const en: Record<string, string> = {
     "generators.detail.viewFleet": "View Fleet",
 
     // Blog Page - Hero
+    "blog.hero.kicker": "POWER INSIGHTS · REAL EVENT & INDUSTRIAL GUIDES",
     "blog.hero.title": "The Ultimate Guide to Choosing the Right Generator for Your Wedding",
     "blog.hero.excerpt":
       "Don't let power outages dim your big day. Learn how to calculate your kVA needs, manage acoustic levels, and ensure seamless entertainment.",
     "blog.hero.cta": "Read Full Guide",
+    "blog.hero.scrollCue": "SCROLL",
+    "blog.hero.leftHook": "Light is never just light.",
+    "blog.hero.leftDesc":
+      "Behind every bright mandap, stage, and factory floor stands one reliable silent generator sizing every single watt.",
+    "blog.hero.stat1Value": "< 75 dBA",
+    "blog.hero.stat1Desc": "CPCB-II acoustic canopy silence so your wedding music shines uninterrupted.",
+    "blog.hero.stat2Value": "5 – 250 kVA",
+    "blog.hero.stat2Desc": "Smart load sizing formulas covered inside our complete Nashik field guides.",
 
     // Blog Page - Categories & Search
     "blog.categories.all": "All Articles",
@@ -900,8 +909,21 @@ export const en: Record<string, string> = {
       "Every rental package includes on-site logistics, professional commissioning, cable distribution, load testing, automated fuel support, and 24/7 technical operator coverage.",
 
     // Contact Page - Hero
+    "contact.hero.kicker": "24/7 EMERGENCY DESK · NASHIK & MAHARASHTRA",
     "contact.hero.subtitle":
       "Connect with Nashik's senior power engineers for 60-minute site dispatch, wedding silent DG sets, and turnkey industrial operations.",
+    "contact.hero.ctaCall": "Call Dispatch",
+    "contact.hero.ctaForm": "Define Specification",
+    "contact.hero.scrollCue": "SCROLL",
+    "contact.hero.beat1Title": "< 60 Min Rapid Dispatch",
+    "contact.hero.beat1Desc":
+      "From silent wedding mandaps to emergency factory shutdowns — one phone call mobilizes our mobile fleet.",
+    "contact.hero.beat2Title": "Direct Field Engineers",
+    "contact.hero.beat2Desc":
+      "Speak straight with Tanmay Avhad & Gopal Avhad for exact kVA load sizing and fuel planning.",
+    "contact.hero.beat3Title": "Ready When You Are",
+    "contact.hero.beat3Desc":
+      "Reach our 24/7 dispatch helpline directly or jump down to submit your site power specification.",
 
     // Contact Page - Direct Channels
     "contact.channel.phone.badge": "Phone",

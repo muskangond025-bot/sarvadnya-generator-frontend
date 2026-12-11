@@ -399,10 +399,10 @@ export function TimelineClient({ items }: TimelineClientProps) {
   const [isScrollingUp, setIsScrollingUp] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Framer Motion scroll tracking stretched gently over wider scroll distance
+  // Framer Motion scroll tracking: starts at 2009 (58% vh) and finishes cleanly at 2029 (78% vh)
   const { scrollY, scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 75%", "end 25%"],
+    offset: ["start 58%", "end 78%"],
   });
 
   // Real-time scroll direction detection without jitter
@@ -418,12 +418,12 @@ export function TimelineClient({ items }: TimelineClientProps) {
     });
   }, [scrollY]);
 
-  // Heavy, relaxed truck inertia so the vehicle drives slowly and smoothly
+  // Relaxed heavy-truck inertia while ensuring full completion to 100%
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 18,
-    damping: 20,
-    mass: 1.8,
-    restDelta: 0.0004,
+    stiffness: 34,
+    damping: 22,
+    mass: 1.3,
+    restDelta: 0.0005,
   });
 
   const desktopTrackRef = useRef<HTMLDivElement>(null);

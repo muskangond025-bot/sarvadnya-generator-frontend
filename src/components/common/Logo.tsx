@@ -92,6 +92,7 @@ export default function Logo({
     >
       {/* Square Emblem Frame */}
       <div
+        data-loader-target="nav-emblem"
         className={cn(
           "shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105",
           compact ? "size-9 sm:size-10 rounded-xl bg-white p-0.5 shadow-sm" : "size-11 sm:size-12"

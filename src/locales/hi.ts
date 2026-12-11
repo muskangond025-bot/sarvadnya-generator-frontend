@@ -716,10 +716,19 @@ export const hi: Record<string, string> = {
     "generators.detail.viewFleet": "सभी जेनरेटर देखें",
 
     // Blog Page - Hero
+    "blog.hero.kicker": "पावर इनसाइट्स · शादी और इंडस्ट्रियल गाइड",
     "blog.hero.title": "शादी के लिए सही जेनरेटर चुनने की पूरी गाइड",
     "blog.hero.excerpt":
       "अपने खास दिन की रौनक बिजली जाने से कम न होने दें। जानें कि कितने kVA की ज़रूरत होगी, आवाज़ का स्तर कैसे संभालें और बिना रुकावट शादी कैसे पूरी करें।",
     "blog.hero.cta": "पूरी गाइड पढ़ें",
+    "blog.hero.scrollCue": "स्क्रॉल करें",
+    "blog.hero.leftHook": "रोशनी सिर्फ़ बल्ब से नहीं आती।",
+    "blog.hero.leftDesc":
+      "हर जगमगाते मंडप, साउंड सिस्टम और फ़ैक्ट्री के पीछे एक सही साइज का साइलेंट जनरेटर लगातार पावर देता रहता है।",
+    "blog.hero.stat1Value": "< 75 dBA",
+    "blog.hero.stat1Desc": "साउंडप्रूफ केबिन के साथ इतनी कम आवाज़ कि शादी का माहौल बिल्कुल शांत और खुशनुमा रहे।",
+    "blog.hero.stat2Value": "5 – 250 kVA",
+    "blog.hero.stat2Desc": "छोटे इवेंट से लेकर हेवी लोड तक सही kVA चुनने के आसान तरीके हमारी गाइड में जानें।",
 
     // Blog Page - Categories & Search
     "blog.categories.all": "सभी लेख",
@@ -910,8 +919,21 @@ export const hi: Record<string, string> = {
       "हमारे पैकेज में जनरेटर को साइट पर पहुंचाना, इंस्टॉलेशन, मजबूत केबलिंग, लोड टेस्टिंग, डीज़ल सप्लाई और देखरेख के लिए 24/7 ऑपरेटर शामिल होता है।",
 
     // Contact Page - Hero
+    "contact.hero.kicker": "24/7 इमरजेंसी डेस्क · नाशिक और महाराष्ट्र",
     "contact.hero.subtitle":
       "नासिक में 60 मिनट में जनरेटर डिलीवरी, शादियों के लिए सायलेंट डीजी सेट और फैक्ट्रियों के लिए हमारे सीनियर इंजीनियरों से सीधा संपर्क करें।",
+    "contact.hero.ctaCall": "तुरंत कॉल करें",
+    "contact.hero.ctaForm": "रिक्वायरमेंट भेजें",
+    "contact.hero.scrollCue": "स्क्रॉल करें",
+    "contact.hero.beat1Title": "60 मिनट में तेज डिलीवरी",
+    "contact.hero.beat1Desc":
+      "शादी के मंडप से लेकर फैक्ट्री के इमरजेंसी बैकअप तक — सिर्फ एक कॉल पर हमारी टीम तुरंत रवाना होती है।",
+    "contact.hero.beat2Title": "सीनियर इंजीनियर से सीधी बात",
+    "contact.hero.beat2Desc":
+      "सही kVA क्षमता और साइट लोड कैलकुलेशन के लिए सीधे तन्मय आव्हाड और गोपाल आव्हाड से बात करें।",
+    "contact.hero.beat3Title": "बातचीत शुरू करें",
+    "contact.hero.beat3Desc":
+      "सीधे हमारी 24/7 हेल्पलाइन पर कॉल करें या नीचे दिए गए फॉर्म में अपनी जरूरत दर्ज करें।",
 
     // Contact Page - Direct Channels
     "contact.channel.phone.badge": "फ़ोन संपर्क",

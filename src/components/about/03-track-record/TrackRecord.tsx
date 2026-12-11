@@ -1,8 +1,104 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { useLanguage } from "@/lib/LanguageContext";
+
+interface ParsedStat {
+  prefix: string;
+  target: number;
+  suffix: string;
+  useComma: boolean;
+}
+
+function parseStatValue(raw: string): ParsedStat {
+  const match = raw.match(/^([^0-9]*)([0-9][0-9,]*)(.*)$/);
+  if (!match) {
+    return { prefix: "", target: 100, suffix: "", useComma: false };
+  }
+  const [, prefix, numStr, suffix] = match;
+  return {
+    prefix,
+    target: parseInt(numStr.replace(/,/g, ""), 10) || 0,
+    suffix,
+    useComma: numStr.includes(","),
+  };
+}
+
+function AnimatedStatNumber({
+  value,
+  delay = 0,
+  className,
+}: {
+  value: string;
+  delay?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const parsed = parseStatValue(value);
+
+  const [count, setCount] = useState(0);
+  const [bounced, setBounced] = useState(false);
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    let rafId = 0;
+    let startTime = 0;
+    const durationMs = 1500;
+    const delayMs = delay * 1000;
+
+    setCount(0);
+    setBounced(false);
+
+    const step = (now: number) => {
+      if (!startTime) startTime = now;
+      const elapsed = now - startTime - delayMs;
+
+      if (elapsed < 0) {
+        rafId = requestAnimationFrame(step);
+        return;
+      }
+
+      const progress = Math.min(elapsed / durationMs, 1);
+      // Smooth deceleration as roll approaches target
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(parsed.target * eased));
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        setCount(parsed.target);
+        setBounced(true);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [isInView, parsed.target, delay]);
+
+  const formattedNumber = parsed.useComma ? count.toLocaleString("en-US") : String(count);
+
+  return (
+    <motion.span
+      ref={ref}
+      animate={
+        bounced
+          ? { scale: [1, 1.18, 0.94, 1.05, 1], y: [0, -8, 2, -1, 0] }
+          : { scale: 1, y: 0 }
+      }
+      transition={{
+        duration: 0.52,
+        times: [0, 0.32, 0.62, 0.82, 1],
+        ease: "easeOut",
+      }}
+      className={`inline-block origin-left tabular-nums ${className ?? ""}`}
+    >
+      {`${parsed.prefix}${formattedNumber}${parsed.suffix}`}
+    </motion.span>
+  );
+}
 
 /**
  * TrackRecord Component
@@ -88,9 +184,11 @@ export function TrackRecord() {
                   className="bg-white rounded-2xl p-4 border border-[#E8E2D9] shadow-2xs flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-2xl sm:text-3xl font-extrabold tracking-tight font-['Poppins',sans-serif] block text-[#FF5500]">
-                      {stat.value}
-                    </span>
+                    <AnimatedStatNumber
+                      value={stat.value}
+                      delay={idx * 0.1}
+                      className="text-2xl sm:text-3xl font-extrabold tracking-tight font-['Poppins',sans-serif] text-[#FF5500]"
+                    />
                     <h3 className="text-xs sm:text-sm font-bold text-[#111315] mt-1.5 font-['Poppins',sans-serif] leading-tight">
                       {stat.label}
                     </h3>
@@ -128,10 +226,12 @@ export function TrackRecord() {
                   />
 
                   <div>
-                    {/* Monumental Numeral Display - 100% visible, crisp color transition on card hover */}
-                    <span className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111315] tracking-tight font-['Poppins',sans-serif] block group-hover:text-[#FF5500] transition-colors leading-none">
-                      {stat.value}
-                    </span>
+                    {/* Monumental Numeral Display - rolls 0 -> target on scroll, single bounce on stop */}
+                    <AnimatedStatNumber
+                      value={stat.value}
+                      delay={idx * 0.12}
+                      className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111315] tracking-tight font-['Poppins',sans-serif] group-hover:text-[#FF5500] transition-colors leading-none"
+                    />
 
                     <h3 className="text-base sm:text-lg font-bold text-[#111315] mt-4 sm:mt-5 font-['Poppins',sans-serif]">
                       {stat.label}

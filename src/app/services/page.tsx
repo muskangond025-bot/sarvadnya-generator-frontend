@@ -6,6 +6,7 @@ import {
   ServicesSuccessStories,
   FAQSection,
   ServicesCTA,
+  Services3DGeneratorBridge,
 } from "@/components/services";
 
 export const metadata: Metadata = {
@@ -17,6 +18,9 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <main className="relative min-h-screen bg-[#FAF8F5]">
+      {/* Scroll-Driven 3D Generator Model travelling from Hero into ServiceVerticals[0] */}
+      <Services3DGeneratorBridge />
+
       {/* 1. Services Hero */}
       <ServicesHero />
 

@@ -17,3 +17,6 @@ export * from "./05-faq";
 
 // 06. Dispatch Call-To-Action Section
 export * from "./06-cta";
+
+// Shared Scroll-Driven 3D Generator Bridge
+export * from "./shared/Services3DGeneratorBridge";

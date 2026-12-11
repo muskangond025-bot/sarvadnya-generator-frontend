@@ -229,6 +229,7 @@ export default function Header({ children }: { children?: React.ReactNode }) {
             <div className="flex items-center gap-2 shrink-0 pr-1 lg:pr-2.5 lg:border-r lg:border-[#E8E2D9]">
               <Link
                 href="/"
+                data-loader-target="nav-emblem"
                 className="size-8 sm:size-9 rounded-full bg-white hover:scale-105 active:scale-95 flex items-center justify-center p-0.5 shrink-0 shadow-2xs border border-[#E8E2D9] transition-all duration-200 overflow-hidden"
                 aria-label="Sarvadnya Generator Home"
               >

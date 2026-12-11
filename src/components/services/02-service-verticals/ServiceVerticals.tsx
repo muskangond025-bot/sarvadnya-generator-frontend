@@ -144,6 +144,7 @@ export function ServiceVerticals() {
   return (
     <section
       ref={containerRef}
+      data-services-3d="vertical-section"
       className="relative w-full h-[360vh] sm:h-[300vh] lg:h-[280vh] bg-[#FAF8F5] border-b border-[#E8E2D9] z-10"
     >
       {/* Sticky Full-Viewport Stage */}
@@ -277,7 +278,11 @@ export function ServiceVerticals() {
                 Zero background cards, zero data text clutter — high-resolution visual
                 =================================================================== */}
             <div className="lg:col-span-6 w-full flex items-center justify-center">
-              <div className="relative w-full max-w-[320px] sm:max-w-[440px] lg:max-w-[520px] h-[220px] sm:h-[320px] lg:h-[400px] flex items-center justify-center">
+              <div
+                data-services-3d="vertical-slot"
+                data-vertical-active={activeIndex === 0 ? "true" : "false"}
+                className="relative w-full max-w-[320px] sm:max-w-[440px] lg:max-w-[520px] h-[220px] sm:h-[320px] lg:h-[400px] flex items-center justify-center"
+              >
                 
                 {/* Subtle Ambient Volumetric Warmth Glow */}
                 <div
@@ -293,7 +298,7 @@ export function ServiceVerticals() {
                       <motion.div
                         key={activeVertical.id}
                         initial={{ opacity: 0, scale: 0.94, y: 16 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        animate={{ opacity: activeIndex === 0 ? 0 : 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 1.04, y: -16 }}
                         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                         className={cn(

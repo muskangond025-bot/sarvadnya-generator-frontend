@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="relative min-h-screen bg-[#FAF8F5] text-[#111315] overflow-x-hidden">
+    <main className="relative min-h-screen bg-[#FAF8F5] text-[#111315] overflow-x-clip">
       {/* 1. Hero: Every deployment starts with a conversation (Bright Luxury Theme) */}
       <ForgeHero />
 
